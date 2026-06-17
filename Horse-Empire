@@ -1,0 +1,2915 @@
+<!DOCTYPE html>                                                                                              Modest Modest Modest
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐎 Horse Empire • Gedeelde Server</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c14;
+  --bg2: #0d1520;
+  --bg3: #111d2e;
+  --card: #0f1c2d;
+  --card2: #152135;
+  --accent: #00e5ff;
+  --accent2: #ff6b00;
+  --gold: #ffd700;
+  --green: #00ff88;
+  --red: #ff3b3b;
+  --purple: #b44fff;
+  --text: #cfe4ff;
+  --text2: #7fa8cc;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* TOPBAR */
+.topbar {
+  background: linear-gradient(90deg, #050b14, #0a1828);
+  border-bottom: 2px solid var(--accent);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 0 30px rgba(0,229,255,0.15);
+}
+
+.topbar h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--accent);
+}
+
+.topbar-right { display: flex; gap: 10px; align-items: center; }
+
+/* CONTAINER */
+.container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+
+/* CARDS */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(0,229,255,0.1);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.5;
+}
+
+.card h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+
+/* BUTTONS */
+button {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+
+.btn-cyan { background: var(--accent); color: #000; }
+.btn-cyan:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,229,255,0.5); }
+
+.btn-orange { background: var(--accent2); color: #fff; }
+.btn-orange:hover { background: #ff8c00; transform: translateY(-2px); }
+
+.btn-green { background: var(--green); color: #000; }
+.btn-green:hover { background: #00cc6a; transform: translateY(-2px); }
+
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: #cc0000; transform: translateY(-2px); }
+
+.btn-gold { background: var(--gold); color: #000; }
+.btn-gold:hover { background: #ffec5a; transform: translateY(-2px); box-shadow: 0 4px 20px rgba(255,215,0,0.5); }
+
+.btn-purple { background: var(--purple); color: #fff; }
+.btn-purple:hover { background: #9400ff; transform: translateY(-2px); }
+
+.btn-small { padding: 6px 12px; font-size: 0.8rem; }
+
+/* INPUTS */
+input, select {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  background: var(--bg2);
+  border: 1px solid rgba(0,229,255,0.2);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 300px;
+  margin: 5px 0;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(0,229,255,0.2);
+}
+
+/* MONEY BAR */
+.moneybar {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.stat-box {
+  background: var(--bg2);
+  border: 1px solid rgba(0,229,255,0.15);
+  border-radius: 12px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-box .stat-label { font-size: 0.8rem; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+.stat-box .stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold); }
+
+/* HORSE CARDS */
+.horse-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.horseCard {
+  background: var(--card2);
+  border: 1px solid rgba(0,229,255,0.1);
+  border-radius: 12px;
+  padding: 16px;
+  width: 200px;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.horseCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(0,229,255,0.15);
+}
+
+.horseCard .horse-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+.horseCard .horse-stat { font-size: 0.85rem; color: var(--text2); }
+.horseCard .horse-level { 
+  position: absolute; top: 10px; right: 10px;
+  background: var(--accent); color: #000;
+  font-weight: 700; font-size: 0.75rem;
+  padding: 2px 8px; border-radius: 20px;
+}
+
+/* LEADERBOARD */
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--bg2);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(0,229,255,0.08);
+}
+
+.lb-rank {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  min-width: 40px;
+  color: var(--text2);
+}
+
+.lb-rank.gold { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+.lb-rank.silver { color: #c0c0c0; }
+.lb-rank.bronze { color: #cd7f32; }
+
+.lb-name { flex: 1; font-size: 1.1rem; font-weight: 700; }
+.lb-money { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--gold); }
+
+/* MESSAGE BOX */
+#messageBox {
+  display: none;
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #0a1628, #112244);
+  border: 2px solid var(--gold);
+  padding: 20px 32px;
+  border-radius: 16px;
+  z-index: 9999;
+  box-shadow: 0 0 40px rgba(255,215,0,0.4);
+  max-width: 500px;
+  text-align: center;
+}
+
+#messageBox h2 { color: var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; }
+
+/* NOTIFICATION */
+#notification {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  padding: 14px 20px;
+  border-radius: 12px;
+  z-index: 9998;
+  box-shadow: 0 4px 20px rgba(0,229,255,0.2);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* LOGIN */
+#loginScreen { max-width: 400px; margin: 80px auto; }
+#loginScreen h2 { font-size: 2rem; text-align: center; margin-bottom: 24px; }
+#loginScreen .form-group { margin-bottom: 12px; }
+#loginScreen input { max-width: 100%; }
+
+/* ADMIN */
+.admin-section { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,215,0,0.15); }
+.admin-section:last-child { border-bottom: none; }
+.admin-section h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 12px; color: var(--gold); }
+
+/* RACE */
+.race-track {
+  background: linear-gradient(180deg, #0a1a0a, #071507);
+  border: 1px solid #1a4a1a;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 16px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.race-lane {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+  height: 50px;
+  position: relative;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.race-lane-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.03) 50px, rgba(255,255,255,0.03) 51px);
+}
+
+.race-finish {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: repeating-linear-gradient(180deg, #fff 0px, #fff 6px, #000 6px, #000 12px);
+}
+
+.racer {
+  position: absolute;
+  left: 0;
+  font-size: 1.8rem;
+  transition: left 0.1s linear;
+  z-index: 2;
+  filter: drop-shadow(0 0 4px rgba(0,229,255,0.5));
+}
+
+.racer.player-racer { filter: drop-shadow(0 0 6px #00ff88); }
+
+.race-name {
+  position: absolute;
+  left: 10px;
+  font-size: 0.75rem;
+  color: var(--text2);
+  z-index: 1;
+  bottom: 4px;
+}
+
+.race-bet-area { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.bet-select { max-width: 200px; }
+
+/* EVENTS */
+.event-card {
+  background: var(--bg2);
+  border: 1px solid rgba(255,107,0,0.3);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.event-card.active { border-color: var(--green); animation: eventPulse 2s infinite; }
+.event-card.hack-event { border-color: var(--purple); background: rgba(180,79,255,0.05); }
+
+@keyframes eventPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,255,136,0.2); }
+  50% { box-shadow: 0 0 25px rgba(0,255,136,0.5); }
+}
+
+.event-info h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 2px; }
+.event-info p { font-size: 0.9rem; color: var(--text2); margin-top: 4px; }
+.event-reward { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--gold); }
+
+/* HACK MINI-GAME */
+#hackOverlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+}
+
+.hack-terminal {
+  background: #000;
+  border: 2px solid var(--purple);
+  border-radius: 16px;
+  padding: 30px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 0 60px rgba(180,79,255,0.4);
+  font-family: 'Courier New', monospace;
+}
+
+.hack-terminal h2 {
+  color: var(--purple);
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 4px;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.hack-subtitle { color: #666; text-align: center; font-size: 0.85rem; margin-bottom: 20px; }
+
+.hack-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.hack-key {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #0f0;
+  font-family: 'Courier New', monospace;
+  transition: all 0.1s;
+  user-select: none;
+}
+
+.hack-key:hover { background: #1a1a1a; border-color: var(--purple); color: var(--purple); }
+.hack-key.correct { background: rgba(0,255,136,0.2); border-color: var(--green); color: var(--green); }
+.hack-key.wrong { background: rgba(255,59,59,0.2); border-color: var(--red); color: var(--red); animation: shake 0.3s; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.hack-progress { margin: 16px 0; }
+.hack-bar-bg { background: #111; border-radius: 20px; height: 12px; overflow: hidden; }
+.hack-bar-fill { background: linear-gradient(90deg, var(--purple), var(--accent)); height: 100%; border-radius: 20px; transition: width 0.3s; }
+.hack-sequence { font-size: 1.5rem; letter-spacing: 8px; text-align: center; margin: 10px 0; color: var(--accent); }
+.hack-info { display: flex; justify-content: space-between; font-size: 0.85rem; color: #666; margin-top: 8px; }
+
+.hack-timer { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; text-align: center; color: var(--red); }
+.hack-timer.safe { color: var(--green); }
+
+/* TABS */
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab {
+  padding: 8px 20px;
+  background: var(--bg2);
+  border: 1px solid rgba(0,229,255,0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+.tab:hover { border-color: var(--accent); color: var(--accent); }
+.tab.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+/* BADGE */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+.badge-admin { background: var(--gold); color: #000; }
+.badge-banned { background: var(--red); color: #fff; }
+
+/* HORSE SHOP */
+.shop-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.shop-item {
+  background: var(--card2);
+  border: 1px solid rgba(0,229,255,0.1);
+  border-radius: 12px;
+  padding: 20px;
+  width: 200px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.shop-item:hover { border-color: var(--accent); transform: translateY(-3px); }
+.shop-item .shop-emoji { font-size: 3rem; margin-bottom: 10px; }
+.shop-item .shop-name { font-weight: 700; margin-bottom: 4px; }
+.shop-item .shop-speed { font-size: 0.85rem; color: var(--text2); margin-bottom: 12px; }
+.shop-item .shop-price { color: var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; margin-bottom: 12px; }
+
+/* RARITY BORDERS */
+.rarity-common { border-color: rgba(200,200,200,0.2); }
+.rarity-rare { border-color: rgba(0,150,255,0.4); }
+.rarity-epic { border-color: rgba(180,79,255,0.4); }
+.rarity-legendary { border-color: rgba(255,215,0,0.6); animation: legendaryGlow 2s infinite; }
+
+@keyframes legendaryGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(255,215,0,0.2); }
+  50% { box-shadow: 0 0 25px rgba(255,215,0,0.5); }
+}
+
+/* TRAINER */
+.train-btn {
+  background: linear-gradient(135deg, #1a3a1a, #0a2a0a);
+  border: 1px solid #2a6a2a;
+  color: var(--green);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  width: 100%;
+}
+.train-btn:hover { background: linear-gradient(135deg, #2a5a2a, #1a4a1a); }
+
+/* RESULT SPLASH */
+#resultSplash {
+  display: none;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #0a1628, #112244);
+  border: 3px solid var(--accent);
+  border-radius: 20px;
+  padding: 40px 60px;
+  z-index: 9997;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(0,229,255,0.3);
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+#resultSplash .result-title { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 4px; }
+#resultSplash .result-amount { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; }
+#resultSplash .win { color: var(--green); }
+#resultSplash .lose { color: var(--red); }
+
+/* ADMIN GOLD BORDER */
+.admin-gold { border: 2px solid var(--gold) !important; box-shadow: 0 0 15px rgba(255,215,0,0.2); }
+
+/* FLEX ROW */
+.flex-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+
+/* SECTION HIDDEN */
+.section { display: none; }
+.section.active { display: block; }
+
+/* EVENT TIMER */
+.event-time { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: var(--accent2); letter-spacing: 1px; }
+
+/* HORSE RACE POSITIONS */
+.positions-bar { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.pos-tag { background: var(--bg2); border: 1px solid rgba(0,229,255,0.15); border-radius: 6px; padding: 4px 10px; font-size: 0.85rem; }
+
+</style>
+</head>
+<body>
+
+<div id="messageBox"><h2 id="msgText"></h2></div>
+<div id="notification"></div>
+
+<div id="resultSplash">
+  <div class="result-title" id="splashTitle"></div>
+  <div class="result-amount" id="splashAmount"></div>
+  <div style="margin-top:16px;"><button class="btn-cyan" onclick="document.getElementById('resultSplash').style.display='none'">✓ Sluit</button></div>
+</div>
+
+
+<!-- HOUSE VIEW OVERLAY -->
+<div id="houseViewOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:10002; flex-direction:column;">
+  <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 24px; border-bottom:2px solid var(--gold); background:#050b14;">
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:var(--gold); letter-spacing:3px;">🏠 MIJN HUIZEN</h2>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button class="btn-cyan btn-small" id="houseView2DBtn" onclick="switchHouseView('2d')" style="border:2px solid var(--accent);">📋 2D Overzicht</button>
+      <button class="btn-gold btn-small" id="houseView3DBtn" onclick="switchHouseView('3d')">🌐 3D Wereld</button>
+      <button class="btn-red btn-small" onclick="closeHouseView()">✕ Sluiten</button>
+    </div>
+  </div>
+
+  <!-- 2D VIEW -->
+  <div id="houseView2D" style="padding:24px; overflow-y:auto; flex:1; display:flex; flex-direction:column;">
+    <div id="houseGrid2D" style="display:flex; flex-wrap:wrap; gap:20px;"></div>
+    <div id="noHousesMsg" style="display:none; text-align:center; color:var(--text2); margin-top:60px;">
+      <div style="font-size:4rem;">🏚️</div>
+      <p style="font-size:1.2rem; margin-top:16px;">Je hebt nog geen huizen gekocht.</p>
+      <p style="margin-top:8px; color:var(--text2);">Ga naar de winkel en koop een villa!</p>
+    </div>
+  </div>
+
+  <!-- 3D VIEW -->
+  <div id="houseView3D" style="display:none; flex:1; position:relative;">
+    <canvas id="threeCanvas" style="width:100%; height:100%; display:block;"></canvas>
+    <div id="flyControls" style="display:none; position:absolute; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.7); border:1px solid var(--gold); border-radius:12px; padding:12px 20px; text-align:center;">
+      <span style="color:var(--gold); font-weight:700; font-size:0.9rem;">👑 ADMIN FLY MODE</span><br>
+      <span style="color:var(--text2); font-size:0.8rem;">W/S = voor/achter &nbsp; A/D = links/rechts &nbsp; Q/E = omhoog/omlaag &nbsp; Muis = kijken</span>
+    </div>
+    <div style="position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); border:1px solid rgba(0,229,255,0.3); border-radius:10px; padding:10px 16px; font-size:0.85rem; color:var(--text2);">
+      🖱️ Klik canvas + sleep om te kijken<br>
+      <span id="flyModeLabel"></span>
+    </div>
+    <div id="adminFlyBtn" style="display:none; position:absolute; top:16px; left:16px;">
+      <button class="btn-gold btn-small" onclick="toggleFly()">✈️ Fly Mode</button>
+    </div>
+  </div>
+</div>
+
+<!-- HACK OVERLAY -->
+<div id="hackOverlay" style="display:flex; display:none;">
+  <div class="hack-terminal">
+    <h2>⚡ HACK SYSTEEM</h2>
+    <p class="hack-subtitle">Druk de juiste codes in de juiste volgorde</p>
+    <div class="hack-timer" id="hackTimer">30</div>
+    <div class="hack-progress">
+      <div class="hack-sequence" id="hackSequence">_ _ _ _ _</div>
+      <div class="hack-bar-bg"><div class="hack-bar-fill" id="hackBarFill" style="width:0%"></div></div>
+      <div class="hack-info"><span>Voortgang</span><span id="hackStepInfo">0 / 5</span></div>
+    </div>
+    <div class="hack-grid" id="hackGrid"></div>
+    <div class="flex-row" style="justify-content:center; margin-top:16px;">
+      <button class="btn-red" onclick="closeHack()">✕ Opgeven</button>
+    </div>
+  </div>
+</div>
+
+<div class="topbar">
+  <h1>🐎 Horse Empire • Gedeelde Server</h1>
+  <div class="topbar-right">
+    <span id="topUser" style="color:var(--text2); font-size:0.9rem;"></span>
+    <button class="btn-cyan btn-small" onclick="saveGame()">💾 Opslaan</button>
+    <button class="btn-gold btn-small" onclick="openHouseView()">🏠 House View</button>
+    <button style="background:var(--bg2); color:var(--text); border:1px solid rgba(0,229,255,0.2);" class="btn-small" onclick="logout()">🚪 Uitloggen</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginScreen" class="card" style="max-width:420px; margin:60px auto;">
+  <h2 style="font-size:2.5rem; text-align:center; margin-bottom:8px; color:var(--accent);">HORSE EMPIRE</h2>
+  <p style="text-align:center; color:var(--text2); margin-bottom:28px; font-size:0.9rem;">Log in of maak een account aan</p>
+  <div class="form-group"><input id="username" placeholder="👤 Gebruikersnaam" autocomplete="off"></div>
+  <div class="form-group"><input id="password" type="password" placeholder="🔒 Wachtwoord"></div>
+  <div style="margin-top:16px;">
+    <button class="btn-cyan" style="width:100%; padding:14px;" onclick="login()">🚀 Inloggen / Registreren</button>
+  </div>
+  <p id="loginError" style="color:var(--red); margin-top:12px; text-align:center;"></p>
+</div>
+
+<!-- GAME -->
+<div id="game" style="display:none;">
+
+  <!-- STATS BAR -->
+  <div class="moneybar">
+    <div class="stat-box">
+      <div>
+        <div class="stat-label">Geld</div>
+        <div class="stat-value" id="moneyDisplay">€1000</div>
+      </div>
+    </div>
+    <div class="stat-box">
+      <div>
+        <div class="stat-label">Paarden</div>
+        <div class="stat-value" id="horseCount">0</div>
+      </div>
+    </div>
+    <div class="stat-box">
+      <div>
+        <div class="stat-label">Races Gewonnen</div>
+        <div class="stat-value" id="racesWon">0</div>
+      </div>
+    </div>
+
+    <div class="stat-box">
+      <div>
+        <div class="stat-label">Hack Punten</div>
+        <div class="stat-value" id="hackPoints">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('tabShop')">🛒 Winkel</div>
+    <div class="tab" onclick="showTab('tabStable')">🐎 Stal</div>
+    <div class="tab" onclick="showTab('tabRace')">🏁 Racen</div>
+    <div class="tab" onclick="showTab('tabEvents')">⚡ Events</div>
+    <div class="tab" onclick="showTab('tabLeaderboard')">🏆 Ranking</div>
+    <div class="tab admin-tab" id="adminTabBtn" style="display:none; border-color:rgba(255,215,0,0.4); color:var(--gold);" onclick="showTab('tabAdmin')">👑 Admin</div>
+  </div>
+
+  <!-- SHOP -->
+  <div id="tabShop" class="section active">
+    <div class="card">
+      <h2>🛒 WINKEL</h2>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </div>
+
+  <!-- STABLE -->
+  <div id="tabStable" class="section">
+    <div class="card">
+      <h2>🐎 MIJN STAL</h2>
+      <div id="stable" class="horse-grid">
+        <p style="color:var(--text2);">Geen paarden — koop er eentje in de winkel!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RACE -->
+  <div id="tabRace" class="section">
+    <div class="card">
+      <h2>🏁 PAARDENRACE</h2>
+
+      <div class="flex-row">
+        <div>
+          <label style="font-size:0.85rem; color:var(--text2);">Kies je paard:</label><br>
+          <select id="raceHorseSelect" class="bet-select">
+            <option value="">-- Geen paarden --</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.85rem; color:var(--text2);">Inzet:</label><br>
+          <input id="betAmount" type="number" placeholder="€500" style="max-width:120px;" min="50">
+        </div>
+        <div>
+          <label style="font-size:0.85rem; color:var(--text2);">Tegenstanders:</label><br>
+          <select id="opponentCount" class="bet-select" style="max-width:120px;">
+            <option value="3">3 paarden</option>
+            <option value="5" selected>5 paarden</option>
+            <option value="7">7 paarden</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin:16px 0;">
+        <button class="btn-green" onclick="startRace()" id="startRaceBtn">🏁 Start Race!</button>
+        <button class="btn-orange" onclick="skipRace()" id="skipRaceBtn" style="display:none;">⚡ Skip Animatie</button>
+      </div>
+
+      <div class="race-track" id="raceTrack" style="display:none;">
+        <div id="raceLanes"></div>
+      </div>
+
+      <div id="raceResult" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <div id="tabEvents" class="section">
+    <div class="card">
+      <h2>⚡ EVENTS</h2>
+      <p style="color:var(--text2); margin-bottom:16px;">Speciale events voor beloningen. Klik om mee te doen!</p>
+      <div id="eventsList"></div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div id="tabLeaderboard" class="section">
+    <div class="card">
+      <h2>🏆 RANGLIJST</h2>
+      <div id="leaderboard"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="tabAdmin" class="section">
+    <div class="card admin-gold">
+      <h2 style="color:var(--gold);">👑 ADMIN PANEEL</h2>
+
+      <!-- GELD AANPASSEN -->
+      <div class="admin-section">
+        <h3>💰 Geld Aanpassen</h3>
+        <div class="flex-row">
+          <select id="adminTargetUser" style="max-width:180px;">
+            <option value="">Kies speler</option>
+          </select>
+          <input id="adminMoney" type="number" placeholder="Bedrag" style="max-width:140px;">
+          <button class="btn-gold" onclick="adminSetMoney()">💰 Stel in</button>
+          <button class="btn-green" onclick="adminAddMoney()">➕ Voeg toe</button>
+          <button class="btn-red" onclick="adminRemoveMoney()">➖ Haal weg</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn-orange btn-small" onclick="adminSetMoney('self')">💰 Geef mezelf geld</button>
+        </div>
+      </div>
+
+      <!-- BROADCAST -->
+      <div class="admin-section">
+        <h3>📢 Admin Bericht</h3>
+        <div class="flex-row">
+          <input id="adminMessage" placeholder="Bericht aan alle spelers" style="max-width:350px;">
+          <input id="adminMsgColor" type="color" value="#ffd700" title="Kleur van het bericht" style="width:50px;height:42px;padding:4px;border-radius:8px;cursor:pointer;border:1px solid rgba(0,229,255,0.3);background:var(--bg2);">
+          <button class="btn-gold" onclick="sendMessage()">📢 Verstuur</button>
+        </div>
+      </div>
+
+      <!-- THEMA KLEUR -->
+      <div class="admin-section">
+        <h3>🎨 Spel Kleur Aanpassen</h3>
+        <div class="flex-row" style="flex-wrap:wrap; gap:10px;">
+          <div>
+            <label style="font-size:0.8rem;color:var(--text2);">Accent kleur</label><br>
+            <input type="color" value="#00e5ff" id="colorAccent" onchange="applyThemeColor('--accent',this.value)" style="width:60px;height:40px;cursor:pointer;border-radius:8px;">
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--text2);">Oranje kleur</label><br>
+            <input type="color" value="#ff6b00" id="colorAccent2" onchange="applyThemeColor('--accent2',this.value)" style="width:60px;height:40px;cursor:pointer;border-radius:8px;">
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--text2);">Goud kleur</label><br>
+            <input type="color" value="#ffd700" id="colorGold" onchange="applyThemeColor('--gold',this.value)" style="width:60px;height:40px;cursor:pointer;border-radius:8px;">
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--text2);">Groen kleur</label><br>
+            <input type="color" value="#00ff88" id="colorGreen" onchange="applyThemeColor('--green',this.value)" style="width:60px;height:40px;cursor:pointer;border-radius:8px;">
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--text2);">Paars kleur</label><br>
+            <input type="color" value="#b44fff" id="colorPurple" onchange="applyThemeColor('--purple',this.value)" style="width:60px;height:40px;cursor:pointer;border-radius:8px;">
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--text2);">Achtergrond kleur</label><br>
+            <input type="color" value="#080c14" id="colorBg" onchange="applyThemeColor('--bg',this.value)" style="width:60px;height:40px;cursor:pointer;border-radius:8px;">
+          </div>
+        </div>
+
+        <!-- ACHTERGROND AFBEELDING -->
+        <div style="margin-top:16px; padding:14px; background:var(--bg2); border-radius:10px; border:1px solid rgba(255,215,0,0.15);">
+          <label style="font-size:0.9rem; color:var(--gold); font-weight:700; display:block; margin-bottom:8px;">🖼️ Achtergrond Afbeelding</label>
+          <div class="flex-row" style="flex-wrap:wrap; gap:10px; align-items:center;">
+            <label style="
+              background:var(--accent); color:#000; font-weight:700;
+              padding:8px 16px; border-radius:8px; cursor:pointer;
+              font-size:0.9rem; letter-spacing:1px; display:inline-block;
+              transition: background 0.2s;
+            " onmouseover="this.style.background='#fff'" onmouseout="this.style.background='var(--accent)'">
+              📁 Kies afbeelding
+              <input type="file" id="bgImageUpload" accept="image/*" onchange="uploadBgImage(this)" style="display:none;">
+            </label>
+            <button class="btn-red btn-small" onclick="removeBgImage()">🗑️ Verwijder achtergrond</button>
+          </div>
+          <div id="bgImagePreview" style="margin-top:10px; display:none;">
+            <img id="bgPreviewImg" src="" style="max-width:200px; max-height:100px; border-radius:8px; border:1px solid rgba(255,215,0,0.3); object-fit:cover;">
+            <span style="font-size:0.8rem; color:var(--green); margin-left:10px;">✅ Afbeelding geladen</span>
+          </div>
+          <div style="margin-top:8px;">
+            <label style="font-size:0.8rem; color:var(--text2);">Stijl:</label>
+            <select id="bgImageStyle" onchange="applyBgImageStyle()" style="max-width:160px; margin-left:6px;">
+              <option value="cover">Uitrekken (cover)</option>
+              <option value="contain">Passend (contain)</option>
+              <option value="repeat">Herhalen (repeat)</option>
+              <option value="center">Gecentreerd</option>
+            </select>
+            <label style="font-size:0.8rem; color:var(--text2); margin-left:10px;">Donkerte:</label>
+            <input type="range" id="bgDimmer" min="0" max="90" value="60" style="width:100px; margin-left:6px; vertical-align:middle;" oninput="applyBgDimmer(this.value)">
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button class="btn-gold btn-small" onclick="saveThemeColors()">💾 Sla kleuren op</button>
+          <button class="btn-red btn-small" onclick="resetThemeColors()" style="margin-left:8px;">🔄 Reset alles</button>
+        </div>
+      </div>
+
+      <!-- EVENT BEHEER -->
+      <div class="admin-section">
+        <h3>⚡ Events Beheren</h3>
+        <div class="flex-row" style="margin-bottom:10px;">
+          <label style="font-size:0.85rem; color:var(--text2);">Duur (seconden):</label>
+          <input id="eventDuration" type="number" value="120" style="max-width:100px;" min="10">
+          <label style="font-size:0.85rem; color:var(--text2); margin-left:8px;">Hack Event duur:</label>
+          <input id="hackEventDuration" type="number" value="30" style="max-width:100px;" min="10" placeholder="Hack timer (sec)">
+        </div>
+        <div class="flex-row">
+          <button class="btn-cyan" onclick="adminActivateEvent('double_money')">💰 Activeer Double Money</button>
+          <button class="btn-orange" onclick="adminActivateEvent('race_boost')">🏁 Activeer Race Boost</button>
+          <button class="btn-purple" onclick="adminActivateHackEvent()">💻 Activeer HACK Event</button>
+          <button class="btn-green" onclick="adminActivateEvent('free_horse')">🐎 Activeer Gratis Paard</button>
+          <button class="btn-orange" onclick="adminActivateEvent('wheel_event')">🎡 Lucky Wheel Event</button>
+          <button class="btn-red" onclick="adminDeactivateEvents()">✕ Alle Events Uit</button>
+        </div>
+      </div>
+
+      <!-- PAARD GEVEN -->
+      <div class="admin-section">
+        <h3>🐎 Paard Geven</h3>
+        <div class="flex-row">
+          <select id="adminHorseTarget" style="max-width:180px;">
+            <option value="">Kies speler</option>
+          </select>
+          <select id="adminHorseType" style="max-width:180px;">
+            <option value="legendary">⭐ Legendary Paard</option>
+            <option value="epic">💜 Epic Paard</option>
+            <option value="rare">💙 Rare Paard</option>
+          </select>
+          <button class="btn-gold" onclick="adminGiveHorse()">🐎 Geef Paard</button>
+        </div>
+      </div>
+
+      <!-- ADMIN WHEEL -->
+      <div class="admin-section">
+        <h3>🎡 ADMIN RAD</h3>
+
+        <div style="display:flex; justify-content:center; margin:20px 0;">
+          <div id="adminWheel"
+            style="width:260px;height:260px;border-radius:50%;
+            border:8px solid gold;
+            background:conic-gradient(
+              #ff0080 0deg 90deg,
+              #00e5ff 90deg 180deg,
+              #00ff88 180deg 270deg,
+              #ffd700 270deg 360deg
+            );
+            position:relative;
+            overflow:hidden;
+            transition:transform 4s cubic-bezier(.17,.67,.12,.99);">
+
+            <div id="wheelLabel1" style="position:absolute;top:45px;right:35px;width:90px;text-align:center;color:white;font-weight:bold;font-size:1rem;">+€5.000</div>
+            <div id="wheelLabel2" style="position:absolute;top:110px;right:20px;width:90px;text-align:center;color:white;font-weight:bold;font-size:1rem;">+€25.000</div>
+            <div id="wheelLabel3" style="position:absolute;bottom:35px;left:35px;width:110px;text-align:center;color:white;font-weight:bold;font-size:1rem;">Gratis Paard</div>
+            <div id="wheelLabel4" style="position:absolute;top:110px;left:15px;width:110px;text-align:center;color:white;font-weight:bold;font-size:1rem;">+1 Hack Punt</div>
+
+            <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:2rem;">
+              🎡
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <input id="wheelReward1" placeholder="Prijs 1" value="+€5.000" style="max-width:160px;">
+          <input id="wheelReward2" placeholder="Prijs 2" value="+€25.000" style="max-width:160px;">
+          <input id="wheelReward3" placeholder="Prijs 3" value="Gratis Paard" style="max-width:160px;">
+          <input id="wheelReward4" placeholder="Prijs 4" value="+1 Hack Punt" style="max-width:160px;">
+        </div>
+
+        <div class="flex-row">
+          <button class="btn-gold" onclick="saveWheelRewards()">💾 Save To The Shop</button>
+          <button class="btn-red" onclick="removeWheelRewards()">🗑️ Save Out The Shop</button>
+          <button class="btn-purple" onclick="spinAdminWheel()">🎡 Draai</button>
+        </div>
+
+        <div id="adminWheelResult" style="margin-top:15px;font-size:1.2rem;color:gold;"></div>
+      </div>
+
+      <!-- OG PAARDEN -->
+      <div class="admin-section">
+        <h2 style="color:var(--purple); margin-bottom:10px;">OG</h2>
+        <h3>👑 OG ADMIN PAARDEN</h3>
+        <div class="flex-row">
+          <select id="adminOGTarget" style="max-width:180px;">
+            <option value="">Kies speler</option>
+          </select>
+
+          <select id="adminOGHorse" style="max-width:220px;">
+            <option value="7">☠️ Shadow Beast</option>
+            <option value="8">🌌 Galaxy Runner</option>
+            <option value="9">⚡ God Horse</option>
+          </select>
+
+          <button class="btn-purple" onclick="adminGiveOGHorse()">👑 Geef OG Paard</button>
+        </div>
+      </div>
+
+      <!-- BAN/UNBAN -->
+      <div class="admin-section">
+        <h3>🚫 Spelers Beheren</h3>
+        <div id="adminPlayerList" class="horse-grid"></div>
+      </div>
+
+      <!-- MOD RECHTEN -->
+      <div class="admin-section">
+        <h3>🛡️ Moderator Rechten Geven</h3>
+        <p style="font-size:0.85rem; color:var(--text2); margin-bottom:10px;">Geef een speler ban-rechten (moderator). Ze krijgen een ban-knop bij elke speler.</p>
+        <div class="flex-row">
+          <select id="adminModTarget" style="max-width:200px;"><option value="">Kies speler</option></select>
+          <button class="btn-orange" onclick="adminGiveMod()">🛡️ Geef Mod Rechten</button>
+          <button class="btn-red" onclick="adminRemoveMod()">✕ Verwijder Mod</button>
+        </div>
+        <div id="modPlayerList" style="margin-top:10px; font-size:0.85rem; color:var(--text2);"></div>
+      </div>
+
+      <!-- ADMIN HUIZEN BOUWEN -->
+      <div class="admin-section">
+        <h3>🏗️ Huizen Bouwen (Admin)</h3>
+        <p style="font-size:0.85rem; color:var(--text2); margin-bottom:10px;">Voeg een nieuw huis toe aan de winkel (gratis voor jou als admin).</p>
+        <div class="flex-row">
+          <input id="adminHouseName" placeholder="Naam van het huis" style="max-width:200px;">
+          <input id="adminHouseEmoji" placeholder="Emoji (bv 🏡)" style="max-width:90px;">
+          <input id="adminHousePrice" type="number" placeholder="Prijs" style="max-width:120px;" value="30000">
+          <input id="adminHouseDesc" placeholder="Beschrijving" style="max-width:220px;">
+          <button class="btn-gold" onclick="adminBuildHouse()">🏗️ Bouw Huis</button>
+        </div>
+        <div id="adminHousesList" style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;"></div>
+      </div>
+
+      <!-- ALLE SPELERS WISSEN -->
+      <div class="admin-section">
+        <h3>⚠️ Gevaarlijk</h3>
+        <div class="flex-row">
+          <button class="btn-red" onclick="adminResetPlayer()">🗑️ Reset speler data</button>
+          <select id="adminResetTarget" style="max-width:180px;"><option value="">Kies speler</option></select>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+
+<div id="wheelOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:10001; overflow:hidden;">
+  <audio id="eventMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_9464824d9d.mp3?filename=future-bass-fashion-124008.mp3" type="audio/mpeg">
+  </audio>
+
+  <div style="position:absolute; top:20px; left:50%; transform:translateX(-50%); text-align:center;">
+    <h1 style="color:#fff; font-size:3rem;">🎡 LUCKY WHEEL EVENT</h1>
+    <button class="btn-gold" onclick="spinWheel()">🎡 Draai Rad</button>
+    <div id="wheelResult" style="margin-top:15px; color:gold; font-size:1.5rem;"></div>
+    <div id="eventTimer" style="margin-top:10px; color:#00e5ff; font-size:1.2rem;"></div>
+  </div>
+
+  <div id="fallingHorses"></div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// =====================================================================
+// DATA
+// =====================================================================
+
+const HORSE_TYPES = [
+  { name:"Gewoon Paard", emoji:"🐴", speed:50, price:500, rarity:"common" },
+  { name:"Appaloosa", emoji:"🐎", speed:60, price:800, rarity:"common" },
+  { name:"Arabier", emoji:"🏇", speed:70, price:1200, rarity:"rare" },
+  { name:"Mustang", emoji:"🐎", speed:75, price:1500, rarity:"rare" },
+  { name:"Friesian", emoji:"🖤🐎", speed:80, price:2500, rarity:"epic" },
+  { name:"Vliegend Paard", emoji:"🦄", speed:90, price:5000, rarity:"epic" },
+  { name:"Dragon Horse", emoji:"🐉", speed:98, price:12000, rarity:"legendary" },
+
+  // ADMIN ONLY
+  { name:"Shadow Beast", emoji:"☠️🐎", speed:150, price:999999999, rarity:"legendary" },
+  { name:"Galaxy Runner", emoji:"🌌🐎", speed:175, price:999999999, rarity:"legendary" },
+  { name:"God Horse", emoji:"⚡👑🐎", speed:200, price:999999999, rarity:"legendary" },
+];
+
+const VILLA_TYPES = [
+  { name:"Strand Villa", emoji:"🏖️", price:25000 },
+  { name:"Luxe Penthouse", emoji:"🏙️", price:50000 },
+  { name:"Gouden Mansion", emoji:"🏰", price:100000 }
+];
+
+
+const GAMEPASS = {
+  name:"ULTRA GAMEPASS",
+  emoji:"💎",
+  price:5000000
+};
+
+
+const ACCESSORIES = [
+  { name:"Gouden Zadel", emoji:"🪑", price:15000 },
+  { name:"Premium Eten", emoji:"🥕", price:8000 },
+  { name:"Speed Hoefijzer", emoji:"🧲", price:25000 }
+];
+
+const HORSE_BUNDLES = [
+  {
+    name: "Starter Pakket",
+    emoji: "🎁",
+    desc: "2x Common paarden + €2.000 bonus",
+    price: 2500,
+    rarity: "common",
+    horses: [0, 1],
+    bonusMoney: 2000
+  },
+  {
+    name: "Racers Pakket",
+    emoji: "🏇",
+    desc: "1x Arabier + 1x Mustang + €5.000 bonus",
+    price: 6000,
+    rarity: "rare",
+    horses: [2, 3],
+    bonusMoney: 5000
+  },
+  {
+    name: "Elite Pakket",
+    emoji: "👑",
+    desc: "1x Friesian + 1x Vliegend Paard + €15.000 bonus",
+    price: 18000,
+    rarity: "epic",
+    horses: [4, 5],
+    bonusMoney: 15000
+  },
+  {
+    name: "Legendary Pakket",
+    emoji: "🐉",
+    desc: "1x Dragon Horse + alle accessoires + €50.000 bonus",
+    price: 45000,
+    rarity: "legendary",
+    horses: [6],
+    bonusMoney: 50000,
+    includeAccessories: true
+  }
+];
+
+
+const EVENTS_CONFIG = {
+  double_money: { name:"💰 Double Money", desc:"Al je race winsten zijn 2x voor 5 minuten!", reward:"2x Winsten", color:"var(--gold)" },
+  race_boost: { name:"🏁 Race Boost", desc:"Je paarden rijden 20% sneller in races!", reward:"+20% Snelheid", color:"var(--accent)" },
+  hack_event: { name:"💻 Hack Event", desc:"Hack het systeem voor grote beloningen!", reward:"€1000 - €10000", color:"var(--purple)", isHack:true },
+  free_horse: { name:"🐎 Gratis Paard Event", desc:"Claim een gratis Arabier paard!", reward:"Gratis Arabier", color:"var(--green)" },
+  wheel_event: { name:"🎡 Lucky Wheel Event", desc:"Draai één keer aan het rad en klik vallende paarden!", reward:"Mega prijzen", color:"var(--accent2)" },
+};
+
+// =====================================================================
+// STATE
+// =====================================================================
+
+let currentUser = "";
+let isAdmin = false;
+let isOwner = false;
+let isModerator = false;
+let money = 1000;
+let stable = [];
+let villas = [];
+let racesWon = 0;
+let hackPoints = 0;
+let raceRunning = false;
+let raceInterval = null;
+
+// hack game state
+let hackSequence = [];
+let hackUserInput = [];
+let hackTarget = [];
+let hackTimer = null;
+let hackTimeLeft = 0;
+
+let wheelUsed = false;
+let wheelEventTimer = null;
+let wheelTimeLeft = 120;
+
+// =====================================================================
+// HELPERS
+// =====================================================================
+
+function notify(msg, color="#00e5ff") {
+  const n = document.getElementById("notification");
+  n.innerHTML = msg;
+  n.style.borderColor = color;
+  n.style.display = "block";
+  clearTimeout(window._notifTO);
+  window._notifTO = setTimeout(() => n.style.display = "none", 3000);
+}
+
+function showSplash(title, amount, win) {
+  document.getElementById("splashTitle").className = "result-title " + (win ? "win" : "lose");
+  document.getElementById("splashTitle").textContent = title;
+  document.getElementById("splashAmount").className = "result-amount " + (win ? "win" : "lose");
+  document.getElementById("splashAmount").textContent = amount;
+  document.getElementById("resultSplash").style.display = "block";
+  setTimeout(() => document.getElementById("resultSplash").style.display = "none", 4000);
+}
+
+function showAdminMessage() {
+  const msg = localStorage.getItem("globalMessage");
+  if (!msg) return;
+  const ts = parseInt(localStorage.getItem("globalMessageTS") || "0");
+  if (Date.now() - ts > 30000) return;
+  const color = localStorage.getItem("globalMessageColor") || "#ffd700";
+  const box = document.getElementById("messageBox");
+  document.getElementById("msgText").textContent = msg;
+  box.style.borderColor = color;
+  box.style.boxShadow = "0 0 40px " + color + "66";
+  document.getElementById("msgText").style.color = color;
+  box.style.display = "block";
+  setTimeout(() => box.style.display = "none", 7000);
+}
+
+function showTab(id) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  const tabIndex = ["tabShop","tabStable","tabRace","tabEvents","tabLeaderboard","tabAdmin"].indexOf(id);
+  document.querySelectorAll(".tab")[tabIndex]?.classList.add("active");
+  if (id === "tabLeaderboard") renderLeaderboard();
+  if (id === "tabEvents") renderEvents();
+  if (id === "tabAdmin") renderAdminPlayers();
+  if (id === "tabStable") renderStable();
+}
+
+function logout() {
+  saveGame();
+  currentUser = "";
+  isAdmin = false;
+  document.getElementById("game").style.display = "none";
+  document.getElementById("loginScreen").style.display = "block";
+  document.getElementById("topUser").textContent = "";
+}
+
+// =====================================================================
+// LOGIN
+// =====================================================================
+
+function login() {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if (!username) {
+    document.getElementById("loginError").textContent = "❌ Vul een naam in";
+    return;
+  }
+
+  if (!password) {
+    document.getElementById("loginError").textContent = "❌ Vul een wachtwoord in";
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users") || "{}");
+
+  // Standaard admin accounts
+  users["admin"] = "Paard!";
+  users["Owner!"] = "Voortgang!";
+  
+  localStorage.setItem("users", JSON.stringify(users));
+
+  // Nieuw account maken indien nodig
+  if (!users[username]) {
+    if (localStorage.getItem("ban_" + username) === "yes") {
+      document.getElementById("loginError").textContent =
+        "🚫 Dit account is gebanned!";
+      return;
+    }
+
+    users[username] = password;
+    localStorage.setItem("users", JSON.stringify(users));
+
+    notify("✅ Account aangemaakt!", "var(--green)");
+  }
+
+  users = JSON.parse(localStorage.getItem("users") || "{}");
+
+  if (users[username] !== password) {
+    document.getElementById("loginError").textContent =
+      "❌ Verkeerd wachtwoord";
+    return;
+  }
+
+  if (localStorage.getItem("ban_" + username) === "yes") {
+    document.getElementById("loginError").textContent =
+      "🚫 Dit account is gebanned!";
+    return;
+  }
+
+  currentUser = username;
+
+ isAdmin = (username === "admin" && password === "Paard!");
+isOwner = (username === "Owner!" && password === "Voortgang!");
+
+document.getElementById("adminTabBtn").style.display =
+    isAdmin ? "" : "none";
+
+  loadPlayer();
+  openGame();
+}
+ 
+
+
+// =====================================================================
+// PLAYER DATA
+// =====================================================================
+
+function loadPlayer() {
+  const data = JSON.parse(localStorage.getItem("player_" + currentUser) || "{}");
+  money = data.money ?? 1000;
+  stable = data.stable || [];
+  villas = data.villas || [];
+  racesWon = data.racesWon || 0;
+  hackPoints = data.hackPoints || 0;
+  isModerator = localStorage.getItem("mod_" + currentUser) === "yes";
+}
+
+function saveGame(silent = true) {
+  if (!currentUser) return;
+  localStorage.setItem("player_" + currentUser, JSON.stringify({ money, stable, villas, racesWon, hackPoints }));
+  let players = JSON.parse(localStorage.getItem("players") || "[]");
+  if (!players.includes(currentUser)) { players.push(currentUser); localStorage.setItem("players", JSON.stringify(players)); }
+  if (!silent) notify("💾 Opgeslagen!", "var(--green)");
+}
+
+setInterval(() => { if (currentUser) saveGame(); }, 5000);
+
+// =====================================================================
+// OPEN GAME
+// =====================================================================
+
+function openGame() {
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("game").style.display = "block";
+  const modBadge = isModerator ? ' <span class="badge" style="background:var(--accent2);color:#000;">MOD</span>' : "";
+  document.getElementById("topUser").innerHTML = currentUser + (isAdmin ? ' <span class="badge badge-admin">ADMIN</span>' : "") + modBadge;
+  if (isAdmin) { document.getElementById("adminTabBtn").style.display = ""; }
+  loadThemeColors();
+  updateUI();
+  renderShop();
+  renderIndex();
+  renderStable();
+  showAdminMessage();
+}
+
+// =====================================================================
+// UI
+// =====================================================================
+
+function updateUI() {
+  document.getElementById("moneyDisplay").textContent = "€" + money.toLocaleString("nl");
+  document.getElementById("horseCount").textContent = stable.length;
+  document.getElementById("racesWon").textContent = racesWon;
+  document.getElementById("hackPoints").textContent = hackPoints.toLocaleString("nl");
+  updateRaceSelect();
+  saveGame();
+}
+
+// =====================================================================
+// SHOP van Modest
+// =====================================================================
+
+function renderShop() {
+  const grid = document.getElementById("shopGrid");
+  grid.innerHTML = "";
+
+  const rewards = JSON.parse(localStorage.getItem("wheelRewards") || "[]");
+
+  if (rewards.length > 0) {
+    grid.innerHTML += `
+    <div class="shop-item rarity-legendary" style="width:100%;padding:20px;">
+      <h2 style="margin-bottom:15px;">🎡 SHOP RAD</h2>
+
+      <div style="display:flex;justify-content:center;margin-bottom:15px;">
+        <div style="width:220px;height:220px;border-radius:50%;
+          border:6px solid gold;
+          background:conic-gradient(
+            #ff0080 0deg 90deg,
+            #00e5ff 90deg 180deg,
+            #00ff88 180deg 270deg,
+            #ffd700 270deg 360deg
+          );
+          position:relative;">
+
+          <div style="position:absolute;top:35px;right:25px;width:75px;text-align:center;color:white;font-size:0.85rem;font-weight:bold;">${rewards[0] || ""}</div>
+          <div style="position:absolute;top:95px;right:10px;width:75px;text-align:center;color:white;font-size:0.85rem;font-weight:bold;">${rewards[1] || ""}</div>
+          <div style="position:absolute;bottom:25px;left:20px;width:90px;text-align:center;color:white;font-size:0.85rem;font-weight:bold;">${rewards[2] || ""}</div>
+          <div style="position:absolute;top:95px;left:10px;width:90px;text-align:center;color:white;font-size:0.85rem;font-weight:bold;">${rewards[3] || ""}</div>
+
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;">
+            🎡
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-purple" onclick="openWheelEvent(); spinWheel();">🎡 Draai Rad</button>
+    </div>`;
+  }
+  // PAKKET SECTIE
+  grid.innerHTML += `<div style="width:100%; margin:16px 0 8px; font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:2px; color:var(--accent2);">🎁 PAARD PAKKETS</div>`;
+  HORSE_BUNDLES.forEach((b, i) => {
+    grid.innerHTML += `
+    <div class="shop-item rarity-${b.rarity}" style="width:220px;">
+      <div class="shop-emoji">${b.emoji}</div>
+      <div class="shop-name">${b.name}</div>
+      <div class="shop-speed" style="font-size:0.8rem; margin-bottom:8px;">${b.desc}</div>
+      <div class="shop-price">€${b.price.toLocaleString("nl")}</div>
+      <button class="btn-orange btn-small" onclick="buyBundle(${i})">🎁 Kopen</button>
+    </div>`;
+  });
+
+  HORSE_TYPES.forEach((h, i) => {
+    if (h.price >= 999999999) return;
+
+    grid.innerHTML += `
+    <div class="shop-item rarity-${h.rarity}">
+      <div class="shop-emoji">${h.emoji}</div>
+      <div class="shop-name">${h.name}</div>
+      <div class="shop-speed">⚡ Snelheid: ${h.speed}</div>
+      <div class="shop-price">€${h.price.toLocaleString("nl")}</div>
+      <button class="btn-cyan btn-small" onclick="buyHorse(${i})">Kopen</button>
+    </div>`;
+  });
+
+  // Section header for villas
+  grid.innerHTML += `<div style="width:100%; margin:16px 0 8px; font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:2px; color:var(--gold);">🏠 HUIZEN</div>`;
+
+  const customHouses = JSON.parse(localStorage.getItem("customHouses") || "[]");
+  const allVillas = [...VILLA_TYPES, ...customHouses];
+
+  allVillas.forEach((v, i) => {
+    const alreadyOwned = villas.filter(owned => owned.type === i).length;
+    grid.innerHTML += `
+    <div class="shop-item rarity-legendary">
+      <div class="shop-emoji">${v.emoji}</div>
+      <div class="shop-name">${v.name}</div>
+      <div class="shop-speed">${v.desc || '🏠 Luxe Villa'}</div>
+      <div class="shop-price">€${(v.price||0).toLocaleString("nl")}</div>
+      ${alreadyOwned ? `<div style="font-size:0.75rem;color:var(--green);margin-bottom:6px;">✅ Jij bezit: ${alreadyOwned}x</div>` : ""}
+      <button class="btn-gold btn-small" onclick="buyVilla(${i})">Kopen</button>
+    </div>`;
+  });
+
+  grid.innerHTML += `
+  <div class="shop-item rarity-legendary" style="border-width:3px;">
+    <div class="shop-emoji">${GAMEPASS.emoji}</div>
+    <div class="shop-name">${GAMEPASS.name}</div>
+    <div class="shop-speed">🔥 EXCLUSIEVE BELONINGEN</div>
+    <div class="shop-price">€${GAMEPASS.price.toLocaleString("nl")}</div>
+    <button class="btn-purple btn-small" onclick="buyGamepass()">Kopen</button>
+  </div>`;
+
+  
+grid.innerHTML += `
+<div class="shop-item rarity-legendary">
+  <div class="shop-emoji">🌐</div>
+  <div class="shop-name">Private Server</div>
+  <div class="shop-speed">Gedeelde server actief • Koop je eigen private server</div>
+  <div class="shop-price">€1.000.000</div>
+  <button class="btn-gold btn-small" onclick="buyPrivateServer()">Kopen</button>
+</div>`;
+
+  ACCESSORIES.forEach((a, i) => {
+    grid.innerHTML += `
+    <div class="shop-item rarity-rare">
+      <div class="shop-emoji">${a.emoji}</div>
+      <div class="shop-name">${a.name}</div>
+      <div class="shop-speed">🐎 Accessoire</div>
+      <div class="shop-price">€${a.price.toLocaleString("nl")}</div>
+      <button class="btn-orange btn-small" onclick="buyAccessory(${i})">Kopen</button>
+    </div>`;
+  });
+}
+
+function buyHorse(index) {
+  const h = HORSE_TYPES[index];
+  if (money < h.price) { notify("❌ Niet genoeg geld!", "var(--red)"); return; }
+  money -= h.price;
+
+  // Check free horse event
+  const activeEvent = localStorage.getItem("activeEvent");
+  const horse = {
+    name: h.name + " #" + Math.floor(Math.random() * 999),
+    emoji: h.emoji,
+    speed: h.speed + (activeEvent === "race_boost" ? 20 : 0),
+    baseSpeed: h.speed,
+    rarity: h.rarity,
+    level: 1,
+    wins: 0
+  };
+  stable.push(horse);
+  notify("🐎 " + horse.name + " gekocht!", "var(--green)");
+  updateUI();
+  renderStable();
+}
+
+function buyVilla(index) {
+  const v = VILLA_TYPES[index];
+  if (money < v.price) {
+    notify("❌ Niet genoeg geld!", "var(--red)");
+    return;
+  }
+  money -= v.price;
+  const villa = { name: v.name, emoji: v.emoji, type: index, boughtAt: Date.now() };
+  villas.push(villa);
+  updateUI();
+  notify(v.emoji + " " + v.name + " gekocht!", "var(--gold)");
+  renderShop();
+}
+
+function buyGamepass() {
+  if (money < GAMEPASS.price) {
+    notify("❌ Niet genoeg geld voor de gamepass!", "var(--red)");
+    return;
+  }
+
+  money -= GAMEPASS.price;
+
+  // geld
+  money += 10000;
+
+  // common paard
+  const h = HORSE_TYPES[0];
+  stable.push({
+    name: h.name + " #" + Math.floor(Math.random() * 999),
+    emoji: h.emoji,
+    speed: h.speed,
+    baseSpeed: h.speed,
+    rarity: h.rarity,
+    level: 1,
+    wins: 0
+  });
+
+  // 2 villas
+  notify("🏖️ Strand Villa gekregen!", "var(--gold)");
+  notify("🏙️ Luxe Penthouse gekregen!", "var(--gold)");
+
+  // hack punten
+  hackPoints += 1000000;
+
+  updateUI();
+
+  notify("💎 GAMEPASS GEKOCHT! +1.000.000 hack punten", "var(--purple)");
+}
+
+function buyBundle(index) {
+  const b = HORSE_BUNDLES[index];
+  if (money < b.price) { notify("❌ Niet genoeg geld!", "var(--red)"); return; }
+  money -= b.price;
+  money += b.bonusMoney;
+  b.horses.forEach(hi => {
+    const h = HORSE_TYPES[hi];
+    stable.push({ name: h.name + " #" + Math.floor(Math.random()*999), emoji:h.emoji, speed:h.speed, baseSpeed:h.speed, rarity:h.rarity, level:1, wins:0 });
+  });
+  if (b.includeAccessories) {
+    notify("🧲 Alle accessoires inbegrepen!", "var(--accent)");
+  }
+  notify(b.emoji + " " + b.name + " gekocht! +€" + b.bonusMoney.toLocaleString("nl") + " bonus!", "var(--accent2)");
+  updateUI();
+  renderStable();
+  renderShop();
+}
+
+function buyAccessory(index) {
+  const a = ACCESSORIES[index];
+
+  if (money < a.price) {
+    notify("❌ Niet genoeg geld!", "var(--red)");
+    return;
+  }
+
+  money -= a.price;
+  updateUI();
+
+  notify(a.emoji + " " + a.name + " gekocht!", "var(--accent2)");
+}
+
+// =====================================================================
+// STABLE
+// =====================================================================
+
+function renderStable() {
+  const div = document.getElementById("stable");
+  if (stable.length === 0) {
+    div.innerHTML = "<p style='color:var(--text2);'>Geen paarden — koop er eentje in de winkel!</p>";
+    return;
+  }
+  div.innerHTML = "";
+  stable.forEach((h, i) => {
+    div.innerHTML += `
+    <div class="horseCard rarity-${h.rarity}">
+      <span class="horse-level">LVL ${h.level}</span>
+      <div style="font-size:2rem;">${h.emoji}</div>
+      <div class="horse-name">${h.name}</div>
+      <div class="horse-stat">⚡ Snelheid: ${h.speed}</div>
+      <div class="horse-stat">🏆 Wins: ${h.wins}</div>
+      <div class="horse-stat">✨ ${h.rarity.toUpperCase()}</div>
+      <button class="train-btn" onclick="trainHorse(${i})">🏋️ Train (€${100 * h.level})</button>
+    </div>`;
+  });
+}
+
+function trainHorse(i) {
+  const h = stable[i];
+  const cost = 100 * h.level;
+  if (money < cost) { notify("❌ Niet genoeg geld!", "var(--red)"); return; }
+  money -= cost;
+  h.level++;
+  h.speed = Math.min(99, h.speed + 2);
+  notify("🏋️ " + h.name + " getraind! Snelheid: " + h.speed, "var(--green)");
+  updateUI();
+  renderStable();
+}
+
+function updateRaceSelect() {
+  const sel = document.getElementById("raceHorseSelect");
+  if (!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = stable.length === 0
+    ? '<option value="">-- Koop eerst een paard --</option>'
+    : stable.map((h, i) => `<option value="${i}">${h.emoji} ${h.name} (⚡${h.speed})</option>`).join("");
+  if (prev) sel.value = prev;
+}
+
+// =====================================================================
+// RACE
+// =====================================================================
+
+const NPC_NAMES = ["Thunder Bolt","Shadow Run","Golden Wind","Iron Hoof","Swift Storm","Desert Fire","Silver Arrow","Night Racer","Blue Flame","Wild Spirit"];
+const NPC_EMOJIS = ["🐎","🏇","🐴"];
+
+function startRace() {
+  if (raceRunning) return;
+  const horseIdx = parseInt(document.getElementById("raceHorseSelect").value);
+  if (isNaN(horseIdx) || !stable[horseIdx]) { notify("❌ Kies een paard!", "var(--red)"); return; }
+  const bet = parseInt(document.getElementById("betAmount").value) || 500;
+  if (bet < 50) { notify("❌ Minimale inzet is €50!", "var(--red)"); return; }
+  if (bet > money) { notify("❌ Niet genoeg geld voor inzet!", "var(--red)"); return; }
+
+  const numOpponents = parseInt(document.getElementById("opponentCount").value);
+  const playerHorse = stable[horseIdx];
+  const activeEvent = localStorage.getItem("activeEvent");
+
+  // Build racers
+  const racers = [];
+  racers.push({
+    name: playerHorse.name,
+    emoji: playerHorse.emoji,
+    speed: playerHorse.speed + (activeEvent === "race_boost" ? 5 : 0),
+    pos: 0,
+    isPlayer: true
+  });
+
+  const used = new Set();
+  for (let i = 0; i < numOpponents; i++) {
+    let n;
+    do { n = Math.floor(Math.random() * NPC_NAMES.length); } while (used.has(n));
+    used.add(n);
+    const npcSpeed = Math.max(40, Math.min(95, playerHorse.speed + (Math.random() * 40 - 20)));
+    racers.push({
+      name: NPC_NAMES[n],
+      emoji: NPC_EMOJIS[Math.floor(Math.random() * NPC_EMOJIS.length)],
+      speed: npcSpeed,
+      pos: 0,
+      isPlayer: false
+    });
+  }
+
+  raceRunning = true;
+  money -= bet;
+  updateUI();
+
+  // Build track
+  const track = document.getElementById("raceTrack");
+  track.style.display = "block";
+  document.getElementById("raceResult").style.display = "none";
+  document.getElementById("startRaceBtn").style.display = "none";
+  document.getElementById("skipRaceBtn").style.display = "inline-block";
+
+  const lanesDiv = document.getElementById("raceLanes");
+  lanesDiv.innerHTML = "";
+  racers.forEach((r, i) => {
+    lanesDiv.innerHTML += `
+    <div class="race-lane" id="lane_${i}">
+      <div class="race-lane-bg"></div>
+      <div class="racer ${r.isPlayer ? 'player-racer' : ''}" id="racer_${i}">${r.emoji}</div>
+      <div class="race-name">${r.isPlayer ? '👤 ' : ''}${r.name}</div>
+      <div class="race-finish"></div>
+    </div>`;
+  });
+
+  const TRACK_WIDTH = lanesDiv.parentElement.offsetWidth - 80;
+  let finished = [];
+  let tickCount = 0;
+
+  raceInterval = setInterval(() => {
+    tickCount++;
+    let allDone = true;
+
+    racers.forEach((r, i) => {
+      if (r.pos >= TRACK_WIDTH) return;
+      allDone = false;
+      const variance = (Math.random() - 0.4) * 5;
+      r.pos = Math.min(TRACK_WIDTH, r.pos + (r.speed / 100) * 6 + variance);
+      document.getElementById("racer_" + i).style.left = r.pos + "px";
+
+      if (r.pos >= TRACK_WIDTH && !finished.includes(i)) {
+        finished.push(i);
+      }
+    });
+
+    if (allDone || finished.length === racers.length) {
+      clearInterval(raceInterval);
+      raceRunning = false;
+      document.getElementById("startRaceBtn").style.display = "inline-block";
+      document.getElementById("skipRaceBtn").style.display = "none";
+
+      const playerFinishPos = finished.indexOf(0);
+      const isWin = playerFinishPos === 0;
+      let prize = 0;
+
+      if (isWin) {
+        const mult = activeEvent === "double_money" ? 2 : 1;
+        prize = Math.floor(bet * (1.5 + numOpponents * 0.3) * mult);
+        money += prize;
+        racesWon++;
+        playerHorse.wins++;
+        showSplash("🏆 GEWONNEN!", "+€" + prize.toLocaleString("nl"), true);
+      } else {
+        showSplash("💀 VERLOREN!", "-€" + bet.toLocaleString("nl"), false);
+      }
+
+      document.getElementById("raceResult").style.display = "block";
+      document.getElementById("raceResult").innerHTML = `
+        <div style="margin-top:12px; padding:12px; background:var(--bg2); border-radius:8px;">
+          ${isWin
+            ? `<span style="color:var(--green); font-size:1.1rem;">🏆 Gewonnen! +€${prize.toLocaleString("nl")}</span>`
+            : `<span style="color:var(--red); font-size:1.1rem;">❌ Verloren! -€${bet.toLocaleString("nl")}</span>`
+          }
+          <div class="positions-bar" style="margin-top:8px;">
+            ${finished.map((fi, pos) => `<span class="pos-tag">#${pos+1} ${racers[fi].emoji} ${racers[fi].name}</span>`).join("")}
+          </div>
+        </div>`;
+      updateUI();
+      renderStable();
+    }
+  }, 50);
+}
+
+function skipRace() {
+  if (!raceRunning || !raceInterval) return;
+  clearInterval(raceInterval);
+  raceInterval = null;
+  const lanesDiv = document.getElementById("raceLanes");
+  const TRACK_WIDTH = lanesDiv.parentElement.offsetWidth - 80;
+
+  // Force all to end
+  const allRacerEls = lanesDiv.querySelectorAll(".racer");
+  allRacerEls.forEach(el => el.style.left = TRACK_WIDTH + "px");
+
+  // Re-trigger end logic directly
+  raceRunning = false;
+  document.getElementById("startRaceBtn").style.display = "inline-block";
+  document.getElementById("skipRaceBtn").style.display = "none";
+}
+
+// =====================================================================
+// EVENTS
+// =====================================================================
+
+function renderEvents() {
+  const div = document.getElementById("eventsList");
+  div.innerHTML = "";
+  const activeEvent = localStorage.getItem("activeEvent");
+
+  Object.entries(EVENTS_CONFIG).forEach(([key, ev]) => {
+    const isActive = activeEvent === key;
+    div.innerHTML += `
+    <div class="event-card ${isActive ? 'active' : ''} ${key === 'hack_event' ? 'hack-event' : ''}">
+      <div class="event-info">
+        <h3>${ev.name} ${isActive ? '🟢 ACTIEF' : '🔴 INACTIEF'}</h3>
+        <p>${ev.desc}</p>
+        ${isActive ? `<span class="event-time">⏱️ Actief nu</span>` : ''}
+      </div>
+      <div>
+        <div class="event-reward">🏆 ${ev.reward}</div>
+        ${isActive ? `<button class="btn-cyan btn-small" style="margin-top:8px;" onclick="joinEvent('${key}')">▶ Meedoen</button>` : ''}
+      </div>
+    </div>`;
+  });
+
+  if (!activeEvent) {
+    div.innerHTML += `<p style="color:var(--text2); margin-top:12px;">Geen events actief. Wacht op de admin!</p>`;
+  }
+}
+
+function joinEvent(key) {
+  if (key === "hack_event") {
+    openHackGame();
+  } else if (key === "free_horse") {
+    const h = HORSE_TYPES[2]; // Arabier
+    const horse = { name: h.name + " #" + Math.floor(Math.random() * 999), emoji: h.emoji, speed: h.speed, baseSpeed: h.speed, rarity: h.rarity, level: 1, wins: 0 };
+    stable.push(horse);
+    notify("🎁 Gratis " + horse.name + " ontvangen!", "var(--green)");
+    localStorage.removeItem("activeEvents");
+    updateUI();
+    renderEvents();
+  } else if (key === "hack_event") {
+    startHackGame();
+  } else if (key === "wheel_event") {
+    openWheelEvent();
+  } else if (key === "double_money") {
+    notify("💰 Double Money actief! Win je volgende race voor 2x prijs!", "var(--gold)");
+  } else if (key === "race_boost") {
+    notify("🏁 Race Boost actief! Je paarden rijden sneller!", "var(--accent)");
+  }
+}
+
+// =====================================================================
+// HACK MINI-GAME
+// =====================================================================
+
+const HACK_CHARS = ["A","B","C","D","E","F","0","1","2","3","4","5","X","Y","Z","#","@","!","?","&"];
+
+function openHackGame() {
+  const overlay = document.getElementById("hackOverlay");
+  overlay.style.display = "flex";
+
+  hackSequence = [];
+  hackUserInput = [];
+  hackTarget = [];
+
+  const len = 5;
+  for (let i = 0; i < len; i++) {
+    hackTarget.push(HACK_CHARS[Math.floor(Math.random() * HACK_CHARS.length)]);
+  }
+
+  // Build grid with random chars including the target ones
+  buildHackGrid();
+  updateHackDisplay();
+
+  hackTimeLeft = parseInt(localStorage.getItem("hackEventTimerDuration") || "30");
+  document.getElementById("hackTimer").textContent = hackTimeLeft;
+  document.getElementById("hackTimer").className = "hack-timer safe";
+
+  clearInterval(hackTimer);
+  hackTimer = setInterval(() => {
+    hackTimeLeft--;
+    document.getElementById("hackTimer").textContent = hackTimeLeft;
+    if (hackTimeLeft <= 10) document.getElementById("hackTimer").className = "hack-timer";
+    if (hackTimeLeft <= 0) {
+      clearInterval(hackTimer);
+      hackFail();
+    }
+  }, 1000);
+}
+
+function buildHackGrid() {
+  const grid = document.getElementById("hackGrid");
+  grid.innerHTML = "";
+  const allChars = [...HACK_CHARS].sort(() => Math.random() - 0.5).slice(0, 18);
+  // Make sure target chars are in there
+  hackTarget.forEach((c, i) => { allChars[i * 3] = c; });
+  allChars.sort(() => Math.random() - 0.5);
+
+  allChars.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "hack-key";
+    btn.textContent = c;
+    btn.onclick = () => hackPress(c, btn);
+    grid.appendChild(btn);
+  });
+}
+
+function hackPress(char, btn) {
+  const expected = hackTarget[hackUserInput.length];
+  if (char === expected) {
+    hackUserInput.push(char);
+    btn.classList.add("correct");
+    updateHackDisplay();
+    if (hackUserInput.length === hackTarget.length) {
+      clearInterval(hackTimer);
+      hackSuccess();
+    }
+  } else {
+    btn.classList.add("wrong");
+    hackUserInput = [];
+    setTimeout(() => {
+      document.querySelectorAll(".hack-key").forEach(k => k.classList.remove("correct", "wrong"));
+      updateHackDisplay();
+    }, 600);
+    notify("❌ Verkeerde code! Opnieuw beginnen...", "var(--red)");
+  }
+}
+
+function updateHackDisplay() {
+  const seqEl = document.getElementById("hackSequence");
+  const progress = hackUserInput.length / hackTarget.length * 100;
+  seqEl.textContent = hackTarget.map((c, i) => hackUserInput[i] ? hackUserInput[i] : "_").join("  ");
+  document.getElementById("hackBarFill").style.width = progress + "%";
+  document.getElementById("hackStepInfo").textContent = hackUserInput.length + " / " + hackTarget.length;
+}
+
+function hackSuccess() {
+  closeHack();
+  const reward = Math.floor(Math.random() * 9000) + 1000;
+  money += reward;
+  localStorage.removeItem("activeEvents");
+  showSplash("💻 GEHACKT!", "+€" + reward.toLocaleString("nl"), true);
+  updateUI();
+  renderEvents();
+}
+
+function hackFail() {
+  closeHack();
+  notify("💻 Hack mislukt! Tijd op!", "var(--red)");
+}
+
+function closeHack() {
+  clearInterval(hackTimer);
+  document.getElementById("hackOverlay").style.display = "none";
+}
+
+
+// =====================================================================
+// WHEEL EVENT
+// =====================================================================
+
+function openWheelEvent() {
+  document.getElementById("wheelOverlay").style.display = "block";
+  document.getElementById("eventMusic").play();
+
+  wheelUsed = false;
+  wheelTimeLeft = 120;
+
+  clearInterval(wheelEventTimer);
+
+  wheelEventTimer = setInterval(() => {
+    wheelTimeLeft--;
+    document.getElementById("eventTimer").textContent = "⏱️ " + wheelTimeLeft + " seconden over";
+
+    if (wheelTimeLeft <= 0) {
+      closeWheelEvent();
+    }
+  }, 1000);
+
+  spawnHorseRain();
+}
+
+function closeWheelEvent() {
+  clearInterval(wheelEventTimer);
+  document.getElementById("wheelOverlay").style.display = "none";
+  document.getElementById("eventMusic").pause();
+  localStorage.removeItem("activeEvents");
+  renderEvents();
+}
+
+function spinWheel() {
+  if (wheelUsed) {
+    notify("❌ Je hebt al gedraaid!", "var(--red)");
+    return;
+  }
+
+  wheelUsed = true;
+
+  const rewards = JSON.parse(localStorage.getItem("wheelRewards") || '["+€5.000","+€25.000","Gratis Paard","+1 Hack Punt"]');
+
+  const rewardText = rewards[Math.floor(Math.random() * rewards.length)];
+
+  let reward = { text: rewardText };
+
+  if (rewardText.includes("5000")) reward.money = 5000;
+  else if (rewardText.includes("25000")) reward.money = 25000;
+  else if (rewardText.toLowerCase().includes("hack")) reward.hack = 1;
+  else if (rewardText.toLowerCase().includes("paard")) reward.horse = true;
+
+  if (reward.money) money += reward.money;
+  if (reward.hack) hackPoints += reward.hack;
+
+  if (reward.horse) {
+    stable.push({
+      name:"Lucky Horse #" + Math.floor(Math.random()*999),
+      emoji:"🐎",
+      speed:60,
+      baseSpeed:60,
+      rarity:"common",
+      level:1,
+      wins:0
+    });
+  }
+
+  document.getElementById("wheelResult").textContent = "🏆 " + reward.text;
+  updateUI();
+}
+
+
+
+function spinAdminWheel() {
+  const wheel = document.getElementById("adminWheel");
+
+  const rewards = [
+    document.getElementById("wheelReward1").value,
+    document.getElementById("wheelReward2").value,
+    document.getElementById("wheelReward3").value,
+    document.getElementById("wheelReward4").value
+  ];
+
+  const reward = rewards[Math.floor(Math.random() * rewards.length)];
+
+  const rotation = 1440 + Math.floor(Math.random() * 360);
+
+  wheel.style.transform = "rotate(" + rotation + "deg)";
+
+  setTimeout(() => {
+    document.getElementById("adminWheelResult").textContent =
+      "🏆 Resultaat: " + reward;
+  }, 4200);
+}
+
+function saveWheelRewards() {
+  const rewards = [
+    document.getElementById("wheelReward1").value,
+    document.getElementById("wheelReward2").value,
+    document.getElementById("wheelReward3").value,
+    document.getElementById("wheelReward4").value
+  ];
+
+  localStorage.setItem("wheelRewards", JSON.stringify(rewards));
+
+  document.getElementById("wheelLabel1").textContent = rewards[0];
+  document.getElementById("wheelLabel2").textContent = rewards[1];
+  document.getElementById("wheelLabel3").textContent = rewards[2];
+  document.getElementById("wheelLabel4").textContent = rewards[3];
+
+  notify("💾 Rad opgeslagen voor iedereen!", "var(--gold)");
+}
+
+function removeWheelRewards() {
+  localStorage.removeItem("wheelRewards");
+
+  notify("🗑️ Rad verwijderd uit shop!", "var(--red)");
+}
+
+function spawnHorseRain() {
+  const container = document.getElementById("fallingHorses");
+
+  const interval = setInterval(() => {
+    if (document.getElementById("wheelOverlay").style.display === "none") {
+      clearInterval(interval);
+      return;
+    }
+
+    const horse = document.createElement("div");
+    horse.textContent = "🐎";
+    horse.style.position = "absolute";
+    horse.style.left = Math.random() * window.innerWidth + "px";
+    horse.style.top = "-50px";
+    horse.style.fontSize = "3rem";
+    horse.style.cursor = "pointer";
+    horse.style.transition = "top 4s linear";
+
+    horse.onclick = () => {
+      money += 1000;
+      updateUI();
+      notify("🐎 +€1000!", "var(--green)");
+      horse.remove();
+    };
+
+    container.appendChild(horse);
+
+    setTimeout(() => {
+      horse.style.top = window.innerHeight + "px";
+    }, 50);
+
+    setTimeout(() => {
+      horse.remove();
+    }, 4500);
+
+  }, 700);
+}
+
+
+
+// =====================================================================
+// HACK EVENT
+// =====================================================================
+
+function startHackGame() {
+  const codes = [
+    "7X-A9H-KP2",
+    "ZX-44-PL9",
+    "HACK-777-X",
+    "GH-991-ZK",
+    "ULTRA-22-X"
+  ];
+
+  let screen = document.getElementById("hackScreen");
+
+  if (!screen) {
+    screen = document.createElement("div");
+    screen.id = "hackScreen";
+
+    screen.style.position = "fixed";
+    screen.style.inset = "0";
+    screen.style.background = "rgba(0,0,0,0.95)";
+    screen.style.zIndex = "99999";
+    screen.style.display = "flex";
+    screen.style.flexDirection = "column";
+    screen.style.alignItems = "center";
+    screen.style.justifyContent = "center";
+    screen.style.color = "#00ff88";
+    screen.style.fontSize = "2rem";
+    screen.style.fontWeight = "bold";
+
+    document.body.appendChild(screen);
+  }
+
+  const score = Math.floor(Math.random() * 100000);
+
+  hackPoints += score;
+
+  localStorage.setItem("hackScore_" + currentUser, hackPoints);
+
+  screen.innerHTML = `
+    <div style="font-size:3rem;margin-bottom:20px;">💻 HACK EVENT</div>
+    <div style="margin-bottom:20px;">🔓 CODE GEVONDEN</div>
+    <div style="background:#001;padding:20px;border:3px solid #00ff88;border-radius:20px;">
+      ${codes[Math.floor(Math.random() * codes.length)]}
+    </div>
+
+    <div style="margin-top:25px;color:gold;">
+      +${score.toLocaleString("nl")} Hack Punten
+    </div>
+
+    <button onclick="document.getElementById('hackScreen').remove()"
+      style="margin-top:30px;padding:15px 25px;border:none;border-radius:12px;
+      background:#00ff88;font-size:1.2rem;font-weight:bold;cursor:pointer;">
+      SLUIT
+    </button>
+  `;
+
+  updateUI();
+}
+
+
+// =====================================================================
+// LEADERBOARD
+// =====================================================================
+
+function renderLeaderboard() {
+  const div = document.getElementById("leaderboard");
+  div.innerHTML = "";
+  const players = JSON.parse(localStorage.getItem("players") || "[]");
+  let arr = players.map(p => {
+    const d = JSON.parse(localStorage.getItem("player_" + p) || "{}");
+    return { name: p, money: d.money || 0, horses: (d.stable || []).length, wins: d.racesWon || 0 };
+  });
+  arr.sort((a, b) => b.money - a.money);
+
+  arr.forEach((p, i) => {
+    const rankClass = i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : "";
+    const isMe = p.name === currentUser;
+    const isBanned = localStorage.getItem("ban_" + p.name) === "yes";
+    div.innerHTML += `
+    <div class="leaderboard-item" style="${isMe ? 'border-color:var(--accent); background:rgba(0,229,255,0.05);' : ''}">
+      <div class="lb-rank ${rankClass}">#${i+1}</div>
+      <div class="lb-name">
+        ${p.name === "admin" ? '👑 ' : ''}${p.name}
+        ${p.name === "admin" ? '<span class="badge badge-admin">ADMIN</span>' : ''}
+        ${isBanned ? '<span class="badge badge-banned">BANNED</span>' : ''}
+        ${isMe ? ' <span style="color:var(--accent); font-size:0.8rem;">(jij)</span>' : ''}
+      </div>
+      <div style="color:var(--text2); font-size:0.85rem;">🐎 ${p.horses} | 🏆 ${p.wins} wins</div>
+      <div class="lb-money">€${p.money.toLocaleString("nl")}</div>
+      ${(isAdmin || isModerator) && p.name !== currentUser && !isBanned ? `<button class="btn-red btn-small" onclick="banPlayer('${p.name}')">🚫 Ban</button>` : ""}
+      ${(isAdmin || isModerator) && isBanned ? `<button class="btn-green btn-small" onclick="unbanPlayer('${p.name}')">✅ Unban</button>` : ""}
+    </div>`;
+  });
+
+  let activeEvents = [];
+
+  try {
+    activeEvents = JSON.parse(localStorage.getItem("activeEvents") || "[]");
+  } catch(e) {
+    activeEvents = [];
+  }
+  activeEvents.forEach(activeEvent => {
+  if (EVENTS_CONFIG[activeEvent]) {
+    div.innerHTML = `
+    <div class="event-card active ${activeEvent === 'hack_event' ? 'hack-event' : ''}" style="margin-bottom:16px;">
+      <div class="event-info">
+        <h3>⚡ ACTIEF EVENT: ${EVENTS_CONFIG[activeEvent].name}</h3>
+        <p>${EVENTS_CONFIG[activeEvent].desc}</p>
+      </div>
+      <div class="event-reward">${EVENTS_CONFIG[activeEvent].reward}</div>
+    </div>` + div.innerHTML;
+  }
+  });
+}
+
+// =====================================================================
+// ADMIN
+// =====================================================================
+
+function refreshAdminSelects() {
+  const players = JSON.parse(localStorage.getItem("players") || "[]");
+  ["adminTargetUser", "adminHorseTarget", "adminResetTarget", "adminOGTarget", "adminModTarget"].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = '<option value="">Kies speler</option>' + players.map(p => `<option value="${p}">${p}</option>`).join("");
+  });
+}
+
+function renderAdminPlayers() {
+  refreshAdminSelects();
+  renderModList();
+  renderAdminHouses();
+  const div = document.getElementById("adminPlayerList");
+  div.innerHTML = "";
+  const players = JSON.parse(localStorage.getItem("players") || "[]");
+  players.forEach(p => {
+    const d = JSON.parse(localStorage.getItem("player_" + p) || "{}");
+    const banned = localStorage.getItem("ban_" + p) === "yes";
+    const isMod = localStorage.getItem("mod_" + p) === "yes";
+    div.innerHTML += `
+    <div class="horseCard ${p === 'admin' ? 'rarity-legendary' : ''}">
+      <div class="horse-name">${p === "admin" ? "👑 " : ""}${p} ${banned ? '<span class="badge badge-banned">BANNED</span>' : ''}</div>
+      <div class="horse-stat">💰 €${(d.money || 0).toLocaleString("nl")}</div>
+      <div class="horse-stat">🐎 ${(d.stable || []).length} paarden</div>
+      <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+        ${banned
+          ? `<button class="btn-green btn-small" onclick="unbanPlayer('${p}')">✅ Unban</button>`
+          : `<button class="btn-red btn-small" onclick="banPlayer('${p}')">🚫 Ban</button>`
+        }
+      </div>
+    </div>`;
+  });
+}
+
+function adminSetMoney(mode) {
+  const target = mode === "self" ? currentUser : document.getElementById("adminTargetUser").value;
+  const amount = mode === "self" ? 50000 : parseInt(document.getElementById("adminMoney").value);
+  if (!target) { notify("❌ Kies een speler!", "var(--red)"); return; }
+  if (isNaN(amount)) { notify("❌ Vul een bedrag in!", "var(--red)"); return; }
+
+  if (target === currentUser) {
+    money = amount;
+    updateUI();
+  } else {
+    const d = JSON.parse(localStorage.getItem("player_" + target) || "{}");
+    d.money = amount;
+    localStorage.setItem("player_" + target, JSON.stringify(d));
+  }
+  notify("💰 Geld ingesteld voor " + target + ": €" + amount.toLocaleString("nl"), "var(--gold)");
+  renderAdminPlayers();
+}
+
+function adminAddMoney() {
+  const target = document.getElementById("adminTargetUser").value;
+  const amount = parseInt(document.getElementById("adminMoney").value);
+  if (!target || isNaN(amount)) { notify("❌ Kies speler en bedrag!", "var(--red)"); return; }
+
+  if (target === currentUser) {
+    money += amount;
+    updateUI();
+  } else {
+    const d = JSON.parse(localStorage.getItem("player_" + target) || "{}");
+    d.money = (d.money || 0) + amount;
+    localStorage.setItem("player_" + target, JSON.stringify(d));
+  }
+  notify("➕ €" + amount.toLocaleString("nl") + " toegevoegd aan " + target, "var(--green)");
+  renderAdminPlayers();
+}
+
+function adminRemoveMoney() {
+  const target = document.getElementById("adminTargetUser").value;
+  const amount = parseInt(document.getElementById("adminMoney").value);
+  if (!target || isNaN(amount)) { notify("❌ Kies speler en bedrag!", "var(--red)"); return; }
+
+  if (target === currentUser) {
+    money = Math.max(0, money - amount);
+    updateUI();
+  } else {
+    const d = JSON.parse(localStorage.getItem("player_" + target) || "{}");
+    d.money = Math.max(0, (d.money || 0) - amount);
+    localStorage.setItem("player_" + target, JSON.stringify(d));
+  }
+  notify("➖ €" + amount.toLocaleString("nl") + " weggehaald van " + target, "var(--red)");
+  renderAdminPlayers();
+}
+
+function adminGiveHorse() {
+  const target = document.getElementById("adminHorseTarget").value;
+  const type = document.getElementById("adminHorseType").value;
+  if (!target) { notify("❌ Kies een speler!", "var(--red)"); return; }
+
+  const typeMap = {
+    legendary: HORSE_TYPES[6],
+    epic: HORSE_TYPES[5],
+    rare: HORSE_TYPES[2]
+  };
+  const h = typeMap[type];
+  const horse = { name: h.name + " #" + Math.floor(Math.random() * 999), emoji: h.emoji, speed: h.speed, baseSpeed: h.speed, rarity: h.rarity, level: 1, wins: 0 };
+
+  if (target === currentUser) {
+    stable.push(horse);
+    updateUI();
+    renderStable();
+  } else {
+    const d = JSON.parse(localStorage.getItem("player_" + target) || "{}");
+    d.stable = d.stable || [];
+    d.stable.push(horse);
+    localStorage.setItem("player_" + target, JSON.stringify(d));
+  }
+  notify("🐎 " + h.rarity.toUpperCase() + " paard gegeven aan " + target, "var(--gold)");
+}
+
+function adminGiveOGHorse() {
+  const target = document.getElementById("adminOGTarget").value;
+  const horseIndex = parseInt(document.getElementById("adminOGHorse").value);
+
+  if (!target) {
+    notify("❌ Kies een speler!", "var(--red)");
+    return;
+  }
+
+  const h = HORSE_TYPES[horseIndex];
+
+  const horse = {
+    name: h.name + " #" + Math.floor(Math.random() * 999),
+    emoji: h.emoji,
+    speed: h.speed,
+    baseSpeed: h.speed,
+    rarity: h.rarity,
+    level: 1,
+    wins: 0
+  };
+
+  if (target === currentUser) {
+    stable.push(horse);
+    updateUI();
+    renderStable();
+  } else {
+    const d = JSON.parse(localStorage.getItem("player_" + target) || "{}");
+    d.stable = d.stable || [];
+    d.stable.push(horse);
+    localStorage.setItem("player_" + target, JSON.stringify(d));
+  }
+
+  notify("👑 OG paard gegeven aan " + target, "var(--purple)");
+}
+
+function adminActivateEvent(key) {
+  let events = JSON.parse(localStorage.getItem("activeEvents") || "[]");
+
+  if (!events.includes(key)) {
+    events.push(key);
+  }
+
+  localStorage.setItem("activeEvents", JSON.stringify(events));
+
+  const durationInput = document.getElementById("eventDuration");
+  const duration = durationInput ? parseInt(durationInput.value || "120") : 120;
+
+  localStorage.setItem("eventEnd_" + key, (Date.now() + (duration * 1000)).toString());
+
+  localStorage.setItem("globalMessage", "⚡ EVENT ACTIEF: " + EVENTS_CONFIG[key].name);
+  localStorage.setItem("globalMessageTS", Date.now().toString());
+
+  showAdminMessage();
+
+  notify("⚡ Event geactiveerd: " + EVENTS_CONFIG[key].name + " (" + duration + " sec)", "var(--purple)");
+
+  renderEvents();
+}
+
+function adminDeactivateEvents() {
+  localStorage.removeItem("activeEvents");
+  notify("✕ Alle events uitgezet", "var(--red)");
+  renderEvents();
+}
+
+function adminResetPlayer() {
+  const target = document.getElementById("adminResetTarget").value;
+  if (!target) { notify("❌ Kies een speler!", "var(--red)"); return; }
+  if (!confirm("⚠️ Weet je zeker dat je de data van " + target + " wil wissen?")) return;
+  localStorage.removeItem("player_" + target);
+  if (target === currentUser) { money = 1000; stable = []; racesWon = 0; updateUI(); renderStable(); }
+  notify("🗑️ Data van " + target + " gewist!", "var(--red)");
+  renderAdminPlayers();
+}
+
+function sendMessage() {
+  const msg = document.getElementById("adminMessage").value;
+  const color = document.getElementById("adminMsgColor")?.value || "#ffd700";
+  if (!msg) return;
+  localStorage.setItem("globalMessage", "👑 ADMIN: " + msg);
+  localStorage.setItem("globalMessageColor", color);
+  localStorage.setItem("globalMessageTS", Date.now().toString());
+  showAdminMessage();
+  notify("📢 Bericht verstuurd!", "var(--gold)");
+}
+
+function adminActivateHackEvent() {
+  const hackDur = parseInt(document.getElementById("hackEventDuration")?.value || "30");
+  localStorage.setItem("hackEventTimerDuration", hackDur.toString());
+  adminActivateEvent('hack_event');
+}
+
+function applyThemeColor(variable, value) {
+  document.documentElement.style.setProperty(variable, value);
+}
+
+function saveThemeColors() {
+  const colors = {
+    accent: document.getElementById("colorAccent").value,
+    accent2: document.getElementById("colorAccent2").value,
+    gold: document.getElementById("colorGold").value,
+    green: document.getElementById("colorGreen").value,
+    purple: document.getElementById("colorPurple").value,
+    bg: document.getElementById("colorBg").value
+  };
+  localStorage.setItem("themeColors", JSON.stringify(colors));
+  notify("🎨 Kleuren opgeslagen!", "var(--gold)");
+}
+
+function resetThemeColors() {
+  localStorage.removeItem("themeColors");
+  document.documentElement.style.setProperty("--accent", "#00e5ff");
+  document.documentElement.style.setProperty("--accent2", "#ff6b00");
+  document.documentElement.style.setProperty("--gold", "#ffd700");
+  document.documentElement.style.setProperty("--green", "#00ff88");
+  document.documentElement.style.setProperty("--purple", "#b44fff");
+  document.documentElement.style.setProperty("--bg", "#080c14");
+  document.getElementById("colorAccent").value = "#00e5ff";
+  document.getElementById("colorAccent2").value = "#ff6b00";
+  document.getElementById("colorGold").value = "#ffd700";
+  document.getElementById("colorGreen").value = "#00ff88";
+  document.getElementById("colorPurple").value = "#b44fff";
+  document.getElementById("colorBg").value = "#080c14";
+  notify("🔄 Kleuren gereset!", "var(--accent)");
+}
+
+function loadThemeColors() {
+  const colors = JSON.parse(localStorage.getItem("themeColors") || "null");
+  if (!colors) return;
+  document.documentElement.style.setProperty("--accent", colors.accent);
+  document.documentElement.style.setProperty("--accent2", colors.accent2);
+  document.documentElement.style.setProperty("--gold", colors.gold);
+  document.documentElement.style.setProperty("--green", colors.green);
+  document.documentElement.style.setProperty("--purple", colors.purple);
+  document.documentElement.style.setProperty("--bg", colors.bg);
+}
+
+function banPlayer(player) {
+  localStorage.setItem("ban_" + player, "yes");
+  notify("🚫 " + player + " gebanned", "var(--red)");
+  renderAdminPlayers();
+  renderLeaderboard();
+}
+
+function unbanPlayer(player) {
+  localStorage.removeItem("ban_" + player);
+  notify("✅ " + player + " unbanned", "var(--green)");
+  renderAdminPlayers();
+  renderLeaderboard();
+}
+
+
+// =====================================================================
+// HOUSE VIEW - 2D & 3D
+// =====================================================================
+
+let threeScene, threeCamera, threeRenderer, threeAnimId;
+let flyMode = false;
+let flyKeys = {};
+let mouseDown = false;
+let lastMouseX = 0, lastMouseY = 0;
+let camYaw = 0, camPitch = 0;
+
+function openHouseView() {
+  document.getElementById("houseViewOverlay").style.display = "flex";
+  document.getElementById("houseViewOverlay").style.flexDirection = "column";
+  switchHouseView('2d');
+}
+
+function closeHouseView() {
+  document.getElementById("houseViewOverlay").style.display = "none";
+  if (threeAnimId) { cancelAnimationFrame(threeAnimId); threeAnimId = null; }
+  if (threeRenderer) { threeRenderer.dispose(); threeRenderer = null; }
+}
+
+function switchHouseView(mode) {
+  const v2d = document.getElementById("houseView2D");
+  const v3d = document.getElementById("houseView3D");
+  const btn2d = document.getElementById("houseView2DBtn");
+  const btn3d = document.getElementById("houseView3DBtn");
+
+  if (mode === '2d') {
+    v2d.style.display = "flex";
+    v3d.style.display = "none";
+    btn2d.style.borderWidth = "2px";
+    btn3d.style.borderWidth = "";
+    if (threeAnimId) { cancelAnimationFrame(threeAnimId); threeAnimId = null; }
+    render2DHouseView();
+  } else {
+    v2d.style.display = "none";
+    v3d.style.display = "flex";
+    v3d.style.flexDirection = "column";
+    btn2d.style.borderWidth = "";
+    btn3d.style.borderWidth = "2px";
+    if (isAdmin) {
+      document.getElementById("adminFlyBtn").style.display = "block";
+      document.getElementById("flyModeLabel").textContent = "👑 Admin: Fly Mode beschikbaar";
+    }
+    setTimeout(init3DWorld, 100);
+  }
+}
+
+function render2DHouseView() {
+  const grid = document.getElementById("houseGrid2D");
+  const noMsg = document.getElementById("noHousesMsg");
+  grid.innerHTML = "";
+
+  // Load admin custom houses too
+  const customHouses = JSON.parse(localStorage.getItem("customHouses") || "[]");
+  const allVillaTypes = [...VILLA_TYPES, ...customHouses];
+
+  if (villas.length === 0) {
+    noMsg.style.display = "block";
+    return;
+  }
+  noMsg.style.display = "none";
+
+  villas.forEach((v, i) => {
+    const villaType = allVillaTypes[v.type] || { emoji: v.emoji || "🏠", name: v.name };
+    const colors3d = ["#1a5276","#7d6608","#6e2f8f","#1e8449","#c0392b","#1a5276"];
+    const col = colors3d[i % colors3d.length];
+    grid.innerHTML += `
+    <div style="background:var(--card2); border:2px solid ${col}; border-radius:16px; padding:24px; width:220px; text-align:center; position:relative; box-shadow:0 4px 20px ${col}44;">
+      <div style="font-size:4rem; margin-bottom:10px;">${villaType.emoji || v.emoji}</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:2px; color:var(--gold);">${v.name}</div>
+      <div style="font-size:0.8rem; color:var(--text2); margin-top:6px;">Gekocht: ${new Date(v.boughtAt).toLocaleDateString('nl')}</div>
+      <div style="margin-top:14px; background:${col}22; border-radius:10px; padding:10px; font-size:0.85rem; color:var(--text2);">
+        🏗️ Huis #${i+1} in jouw imperium
+      </div>
+      <div style="margin-top:10px;">
+        <button class="btn-cyan btn-small" onclick="switchHouseView('3d')">🌐 Bekijk in 3D</button>
+      </div>
+    </div>`;
+  });
+}
+
+// 3D WORLD with Three.js
+function init3DWorld() {
+  if (threeRenderer) { threeRenderer.dispose(); }
+  if (threeAnimId) cancelAnimationFrame(threeAnimId);
+
+  const canvas = document.getElementById("threeCanvas");
+  const container = document.getElementById("houseView3D");
+  const W = container.clientWidth;
+  const H = container.clientHeight || 500;
+
+  const THREE = window.THREE;
+  if (!THREE) { canvas.style.display = "none"; document.getElementById("houseView3D").innerHTML += '<p style="color:var(--red); padding:20px;">Three.js laden...</p>'; return; }
+
+  threeScene = new THREE.Scene();
+  threeScene.background = new THREE.Color(0x0a0f1a);
+  threeScene.fog = new THREE.Fog(0x0a0f1a, 30, 100);
+
+  threeCamera = new THREE.PerspectiveCamera(70, W / H, 0.1, 200);
+  threeCamera.position.set(0, 4, 12);
+  camYaw = 0; camPitch = 0;
+
+  threeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  threeRenderer.setSize(W, H);
+  threeRenderer.shadowMap.enabled = true;
+
+  // Ground
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(200, 200),
+    new THREE.MeshLambertMaterial({ color: 0x1a3a1a })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  threeScene.add(ground);
+
+  // Grid lines on ground
+  const gridHelper = new THREE.GridHelper(100, 50, 0x2a5a2a, 0x1a3a1a);
+  threeScene.add(gridHelper);
+
+  // Stars
+  const starGeo = new THREE.BufferGeometry();
+  const starVerts = [];
+  for (let i = 0; i < 2000; i++) {
+    starVerts.push((Math.random()-0.5)*200, Math.random()*80+20, (Math.random()-0.5)*200);
+  }
+  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVerts, 3));
+  threeScene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.15 })));
+
+  // Lighting
+  threeScene.add(new THREE.AmbientLight(0x334466, 0.8));
+  const sun = new THREE.DirectionalLight(0xffd080, 1.2);
+  sun.position.set(10, 20, 10);
+  sun.castShadow = true;
+  threeScene.add(sun);
+
+  // Build houses
+  const customHouses = JSON.parse(localStorage.getItem("customHouses") || "[]");
+  const allVillaTypes = [...VILLA_TYPES, ...customHouses];
+
+  const houseColors = [0x2980b9, 0xd4ac0d, 0x8e44ad, 0x27ae60, 0xe74c3c, 0x16a085];
+  const roofColors  = [0x1a5276, 0x7d6608, 0x6e2f8f, 0x1e8449, 0xc0392b, 0x0e6655];
+
+  villas.forEach((v, i) => {
+    const x = (i % 4) * 10 - 15;
+    const z = Math.floor(i / 4) * -12;
+    const col = houseColors[i % houseColors.length];
+    const roofCol = roofColors[i % roofColors.length];
+
+    const group = new THREE.Group();
+
+    // Base
+    const base = new THREE.Mesh(
+      new THREE.BoxGeometry(4, 3, 4),
+      new THREE.MeshLambertMaterial({ color: col })
+    );
+    base.position.y = 1.5;
+    base.castShadow = true;
+    group.add(base);
+
+    // Roof
+    const roof = new THREE.Mesh(
+      new THREE.ConeGeometry(3.2, 2, 4),
+      new THREE.MeshLambertMaterial({ color: roofCol })
+    );
+    roof.position.y = 4;
+    roof.rotation.y = Math.PI / 4;
+    roof.castShadow = true;
+    group.add(roof);
+
+    // Door
+    const door = new THREE.Mesh(
+      new THREE.BoxGeometry(0.8, 1.4, 0.1),
+      new THREE.MeshLambertMaterial({ color: 0x8b4513 })
+    );
+    door.position.set(0, 0.7, 2.05);
+    group.add(door);
+
+    // Windows
+    [-1.2, 1.2].forEach(wx => {
+      const win = new THREE.Mesh(
+        new THREE.BoxGeometry(0.7, 0.7, 0.1),
+        new THREE.MeshLambertMaterial({ color: 0xadd8e6, transparent: true, opacity: 0.7 })
+      );
+      win.position.set(wx, 1.8, 2.05);
+      group.add(win);
+    });
+
+    // Point light inside house
+    const light = new THREE.PointLight(col, 0.5, 8);
+    light.position.set(x, 2.5, z);
+    threeScene.add(light);
+
+    group.position.set(x, 0, z);
+    threeScene.add(group);
+
+    // Label sprite (simple plane with canvas texture)
+    const labelCanvas = document.createElement("canvas");
+    labelCanvas.width = 256; labelCanvas.height = 64;
+    const ctx = labelCanvas.getContext("2d");
+    ctx.fillStyle = "rgba(0,0,0,0.7)";
+    ctx.roundRect(0, 0, 256, 64, 12);
+    ctx.fill();
+    ctx.fillStyle = "#ffd700";
+    ctx.font = "bold 22px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(v.name, 128, 42);
+    const tex = new THREE.CanvasTexture(labelCanvas);
+    const label = new THREE.Mesh(
+      new THREE.PlaneGeometry(4, 1),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+    );
+    label.position.set(x, 6.5, z);
+    label.lookAt(threeCamera.position);
+    threeScene.add(label);
+  });
+
+  // Mouse look
+  canvas.addEventListener("mousedown", e => { mouseDown = true; lastMouseX = e.clientX; lastMouseY = e.clientY; });
+  window.addEventListener("mouseup", () => { mouseDown = false; });
+  window.addEventListener("mousemove", e => {
+    if (!mouseDown) return;
+    const dx = e.clientX - lastMouseX;
+    const dy = e.clientY - lastMouseY;
+    lastMouseX = e.clientX; lastMouseY = e.clientY;
+    camYaw -= dx * 0.003;
+    camPitch -= dy * 0.003;
+    camPitch = Math.max(-1.2, Math.min(1.2, camPitch));
+  });
+
+  // Fly keys
+  window.addEventListener("keydown", e => { flyKeys[e.key.toLowerCase()] = true; });
+  window.addEventListener("keyup", e => { flyKeys[e.key.toLowerCase()] = false; });
+
+  function animate() {
+    threeAnimId = requestAnimationFrame(animate);
+
+    if (flyMode && isAdmin) {
+      const speed = 0.12;
+      const dir = new THREE.Vector3();
+      threeCamera.getWorldDirection(dir);
+      const right = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0,1,0)).normalize();
+
+      if (flyKeys['w']) threeCamera.position.addScaledVector(dir, speed);
+      if (flyKeys['s']) threeCamera.position.addScaledVector(dir, -speed);
+      if (flyKeys['a']) threeCamera.position.addScaledVector(right, -speed);
+      if (flyKeys['d']) threeCamera.position.addScaledVector(right, speed);
+      if (flyKeys['q'] || flyKeys[' ']) threeCamera.position.y += speed;
+      if (flyKeys['e']) threeCamera.position.y -= speed;
+    }
+
+    // Apply yaw/pitch
+    const euler = new THREE.Euler(camPitch, camYaw, 0, 'YXZ');
+    threeCamera.quaternion.setFromEuler(euler);
+
+    // Labels always face camera
+    threeScene.children.forEach(obj => {
+      if (obj.isMesh && obj.material && obj.material.depthWrite === false) {
+        obj.lookAt(threeCamera.position);
+      }
+    });
+
+    threeRenderer.render(threeScene, threeCamera);
+  }
+  animate();
+}
+
+function toggleFly() {
+  if (!isAdmin) return;
+  flyMode = !flyMode;
+  document.getElementById("flyControls").style.display = flyMode ? "block" : "none";
+  document.getElementById("flyModeLabel").textContent = flyMode ? "✈️ FLY MODE AAN" : "👑 Admin: Fly Mode beschikbaar";
+  notify(flyMode ? "✈️ Fly Mode AAN! W/S/A/D/Q/E om te vliegen" : "✈️ Fly Mode UIT", "var(--gold)");
+}
+
+// =====================================================================
+// MODERATOR SYSTEM
+// =====================================================================
+
+function adminGiveMod() {
+  const target = document.getElementById("adminModTarget").value;
+  if (!target) { notify("❌ Kies een speler!", "var(--red)"); return; }
+  localStorage.setItem("mod_" + target, "yes");
+  notify("🛡️ " + target + " is nu Moderator!", "var(--accent2)");
+  renderModList();
+}
+
+function adminRemoveMod() {
+  const target = document.getElementById("adminModTarget").value;
+  if (!target) { notify("❌ Kies een speler!", "var(--red)"); return; }
+  localStorage.removeItem("mod_" + target);
+  notify("✕ Mod rechten verwijderd van " + target, "var(--red)");
+  renderModList();
+}
+
+function renderModList() {
+  const div = document.getElementById("modPlayerList");
+  if (!div) return;
+  const players = JSON.parse(localStorage.getItem("players") || "[]");
+  const mods = players.filter(p => localStorage.getItem("mod_" + p) === "yes");
+  div.textContent = mods.length ? "Huidige mods: " + mods.join(", ") : "Geen moderators";
+}
+
+// =====================================================================
+// ADMIN HOUSE BUILDING
+// =====================================================================
+
+function adminBuildHouse() {
+  const name = document.getElementById("adminHouseName").value.trim();
+  const emoji = document.getElementById("adminHouseEmoji").value.trim() || "🏠";
+  const price = parseInt(document.getElementById("adminHousePrice").value) || 30000;
+  const desc = document.getElementById("adminHouseDesc").value.trim() || "Admin gebouwd huis";
+
+  if (!name) { notify("❌ Geef een naam!", "var(--red)"); return; }
+
+  const customHouses = JSON.parse(localStorage.getItem("customHouses") || "[]");
+  const newHouse = { name, emoji, price, desc, builtBy: currentUser, builtAt: Date.now() };
+  customHouses.push(newHouse);
+  localStorage.setItem("customHouses", JSON.stringify(customHouses));
+
+  // Give it to admin for free
+  const typeIndex = VILLA_TYPES.length + customHouses.length - 1;
+  villas.push({ name, emoji, type: typeIndex, boughtAt: Date.now() });
+  updateUI();
+
+  document.getElementById("adminHouseName").value = "";
+  document.getElementById("adminHouseEmoji").value = "";
+  document.getElementById("adminHouseDesc").value = "";
+
+  notify("🏗️ " + emoji + " " + name + " gebouwd en toegevoegd!", "var(--gold)");
+  renderAdminHouses();
+  renderShop();
+}
+
+function renderAdminHouses() {
+  const div = document.getElementById("adminHousesList");
+  if (!div) return;
+  const customHouses = JSON.parse(localStorage.getItem("customHouses") || "[]");
+  if (customHouses.length === 0) { div.innerHTML = '<span style="color:var(--text2); font-size:0.85rem;">Nog geen custom huizen gebouwd.</span>'; return; }
+  div.innerHTML = customHouses.map((h, i) => `
+    <div style="background:var(--bg2); border:1px solid var(--gold); border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:10px;">
+      <span style="font-size:1.5rem;">${h.emoji}</span>
+      <div>
+        <div style="font-weight:700;">${h.name}</div>
+        <div style="font-size:0.8rem; color:var(--text2);">€${h.price.toLocaleString('nl')} · ${h.desc}</div>
+      </div>
+      <button class="btn-red btn-small" onclick="adminDeleteHouse(${i})">🗑️</button>
+    </div>
+  `).join("");
+}
+
+function adminDeleteHouse(index) {
+  const customHouses = JSON.parse(localStorage.getItem("customHouses") || "[]");
+  customHouses.splice(index, 1);
+  localStorage.setItem("customHouses", JSON.stringify(customHouses));
+  notify("🗑️ Huis verwijderd", "var(--red)");
+  renderAdminHouses();
+  renderShop();
+}
+
+// =====================================================================
+// KEYBOARD - Close hack on ESC
+// =====================================================================
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeHack();
+  if (e.key === "Enter" && document.getElementById("loginScreen").style.display !== "none") login();
+});
+
+
+// Live updates voor alle spelers
+let lastSeenMessage = "";
+
+setInterval(() => {
+  const latestMsg = localStorage.getItem("globalMessage") || "";
+  if (latestMsg && latestMsg !== lastSeenMessage) {
+    lastSeenMessage = latestMsg;
+    showAdminMessage();
+  }
+
+  if (currentUser) {
+    renderEvents();
+    if (document.getElementById("tabLeaderboard").classList.contains("active")) {
+      renderLeaderboard();
+    }
+  }
+}, 1000);
+
+
+// Event timers
+setInterval(() => {
+  const events = JSON.parse(localStorage.getItem("activeEvents") || "[]");
+
+  let updated = events.filter(ev => {
+    const end = parseInt(localStorage.getItem("eventEnd_" + ev) || "0");
+    return Date.now() < end;
+  });
+
+  if (updated.length !== events.length) {
+    localStorage.setItem("activeEvents", JSON.stringify(updated));
+    renderEvents();
+  }
+}, 1000);
+
+
+
+// =====================================================================
+// INIT
+// =====================================================================
+document.getElementById("game").style.display = "none";
+
+// Load theme colors on startup so all players see them immediately
+(function() {
+  const colors = JSON.parse(localStorage.getItem("themeColors") || "null");
+  if (!colors) return;
+  document.documentElement.style.setProperty("--accent", colors.accent);
+  document.documentElement.style.setProperty("--accent2", colors.accent2);
+  document.documentElement.style.setProperty("--gold", colors.gold);
+  document.documentElement.style.setProperty("--green", colors.green);
+  document.documentElement.style.setProperty("--purple", colors.purple);
+  document.documentElement.style.setProperty("--bg", colors.bg);
+})();
+
+function renderIndex() {
+  const horseDiv = document.getElementById("horseIndex");
+  const villaDiv = document.getElementById("villaIndex");
+  const accDiv = document.getElementById("accessoryIndex");
+
+  if (!horseDiv) return;
+
+  horseDiv.innerHTML = "<h3>🐎 Paarden Index</h3>";
+  villaDiv.innerHTML = "<h3>🏠 Huizen Index</h3>";
+  accDiv.innerHTML = "<h3>🪑 Materiaal Index</h3>";
+
+  HORSE_TYPES.forEach(h => {
+    const owned = stable.some(s => s.name.includes(h.name));
+    horseDiv.innerHTML += `
+      <div style="padding:8px;margin:4px;border-radius:10px;
+      background:${owned ? '#00aa55' : '#333'};">
+        ${h.emoji} ${h.name}
+      </div>`;
+  });
+
+  VILLA_TYPES.forEach(v => {
+    villaDiv.innerHTML += `
+      <div style="padding:8px;margin:4px;border-radius:10px;background:#333;">
+        ${v.emoji} ${v.name}
+      </div>`;
+  });
+
+  ACCESSORIES.forEach(a => {
+    accDiv.innerHTML += `
+      <div style="padding:8px;margin:4px;border-radius:10px;background:#333;">
+        ${a.emoji} ${a.name}
+      </div>`;
+  });
+
+  if (isAdmin) {
+    document.getElementById("adminCompleteIndex").style.display = "block";
+  }
+}
+
+function unlockCompleteIndex() {
+  document.querySelectorAll("#horseIndex div, #villaIndex div, #accessoryIndex div")
+    .forEach(el => {
+      el.style.background = "#00aa55";
+    });
+
+  notify("👑 Complete Index geactiveerd!", "var(--gold)");
+}
+
+
+// =====================================================================
+// INIT
+// =====================================================================
+document.getElementById("game").style.display = "none";
+document.addEventListener("keydown", function(e) {
+
+  if (!isOwner) return;
+  
+   {
+
+    e.preventDefault();
+
+    money += 100000000;
+    hackPoints += 100000;
+    Oghorses +=1
+    updateUI();
+
+    notify("⚡ OWNER MODE GEACTIVEERD!", "var(--purple)");
+  }
+
+});
+
+
+</script>
+</body>
+</html>
